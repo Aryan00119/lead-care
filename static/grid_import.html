@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Care | Bulk Sheet Grid Import (1000+ Leads)</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-subtle: #dbeafe;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --font-main: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-display: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Navigation Header */
+    .top-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 2px solid #1e293b;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      transition: all 0.15s ease;
+    }
+
+    .btn-back:hover {
+      color: #ffffff;
+      background: #334155;
+      border-color: #475569;
+    }
+
+    .header-title-group h1 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(37, 99, 235, 0.25);
+      color: #3b82f6;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.45rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+
+    .btn-header-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-header-primary:hover {
+      background: #1d4ed8;
+      border-color: #2563eb;
+    }
+
+    /* Sub-header / Category Toolbar */
+    .category-toolbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cat-selector-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .cat-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .cat-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .toolbar-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stat-pill.success {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    /* Helper Banner */
+    .helper-banner {
+      background: #f0fdf4;
+      border-bottom: 1px solid #bbf7d0;
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #166534;
+      flex-shrink: 0;
+    }
+
+    .helper-banner strong {
+      color: #14532d;
+    }
+
+    /* Raw text paste container (collapsible) */
+    .raw-paste-panel {
+      display: none;
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .raw-paste-textarea {
+      width: 100%;
+      height: 90px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      padding: 0.5rem;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .raw-paste-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Full-Screen Excel Spreadsheet Grid Container */
+    .grid-container {
+      flex: 1;
+      width: 100%;
+      overflow: auto;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .excel-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: max-content;
+      min-width: 100%;
+      font-size: 0.82rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Sticky Headers */
+    .excel-table thead {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .row-letters th {
+      background: #e2e8f0;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.3rem 0.5rem;
+      text-align: center;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+      letter-spacing: 0.5px;
+      user-select: none;
+    }
+
+    .row-titles th {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      border-right: 1px solid #334155;
+      border-bottom: 2px solid #2563eb;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .corner-th {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      width: 48px;
+      min-width: 48px;
+      max-width: 48px;
+      text-align: center;
+      background: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+
+    .row-num-td {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      width: 48px;
+      min-width: 48px;
+      max-width: 48px;
+      text-align: center;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-right: 2px solid #cbd5e1;
+      border-bottom: 1px solid #e2e8f0;
+      user-select: none;
+    }
+
+    .excel-table tbody td.excel-cell {
+      position: relative;
+      padding: 0.45rem 0.65rem;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+      outline: none;
+      min-width: 140px;
+      max-width: 320px;
+      overflow: visible;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      user-select: text;
+    }
+
+    .excel-table tbody td.excel-cell:focus,
+    .excel-table tbody td.excel-cell.cell-selected {
+      background: #eff6ff !important;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22), inset 0 0 0 2px #2563eb !important;
+      z-index: 35;
+      white-space: normal !important;
+      word-break: break-word !important;
+      max-width: 450px !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+    }
+
+    .excel-table tbody tr:hover td.excel-cell {
+      background-color: #fafafa;
+    }
+
+    /* Google Sheets Drag Fill Handle (Overlay on Grid Container) */
+    .grid-fill-handle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: #2563eb;
+      border: 1.5px solid #ffffff;
+      border-radius: 1.5px;
+      cursor: crosshair;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.6);
+      touch-action: none;
+      user-select: none;
+    }
+
+    /* Invisible expanded hit target so it's super easy to grab */
+    .grid-fill-handle::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      cursor: crosshair;
+    }
+
+    .grid-fill-handle:hover {
+      transform: scale(1.4);
+      background: #1d4ed8;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.8);
+    }
+
+    .excel-table tbody td.excel-cell.fill-target-preview {
+      background-color: #dbeafe !important;
+      box-shadow: inset 0 0 0 2px #2563eb !important;
+    }
+
+    /* Sales Person Dropdown Button & Menu */
+    .grid-sp-dropdown-btn {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #334155;
+      z-index: 62;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      transition: all 0.15s ease;
+      padding: 0;
+    }
+    .grid-sp-dropdown-btn:hover {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+    .grid-sp-dropdown-menu {
+      position: absolute;
+      z-index: 1000;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      width: 230px;
+      max-height: 320px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .sp-menu-header {
+      padding: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      background: #f8fafc;
+    }
+    .sp-search-input {
+      width: 100%;
+      padding: 6px 10px;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      outline: none;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    .sp-search-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .sp-menu-list {
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 4px 0;
+    }
+    .sp-dropdown-item {
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #1e293b;
+      transition: background 0.12s;
+      font-size: 12.5px;
+    }
+    .sp-dropdown-item:hover, .sp-dropdown-item.active, .sp-dropdown-item.highlighted {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+    .sp-dropdown-item .sp-item-icon {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+    .sp-menu-footer {
+      padding: 6px 8px;
+      border-top: 1px solid #f1f5f9;
+      background: #f8fafc;
+    }
+    .sp-fill-all-btn {
+      width: 100%;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .sp-fill-all-btn:hover {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .excel-table tbody td.excel-cell.sp-col-cell {
+      background-color: #fbfcfe;
+    }
+    .excel-table tbody td.excel-cell.sp-col-cell:hover {
+      background-color: #f0f7ff;
+    }
+
+    /* Bottom Action Sticky Footer */
+    .bottom-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn-primary-import {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      border-radius: 4px;
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid #14532d;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary-import:hover:not(:disabled) {
+      background: #15803d;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-primary-import:disabled {
+      background: #94a3b8;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 85px;
+      right: 25px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.15rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 4px solid #2563eb;
+    }
+
+    .toast.success { border-left-color: #16a34a; }
+    .toast.error { border-left-color: #dc2626; }
+
+    /* Modal Backdrop for Import Progress & Result */
+    .progress-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .progress-card {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 1.75rem;
+      width: 90%;
+      max-width: 520px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 1.25rem 0 0.85rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #2563eb;
+      transition: width 0.25s ease;
+    }
+
+    /* Google Sheets Add Rows Footer Bar */
+    .google-sheets-add-rows {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.85rem 1.25rem;
+      background: #f8fafc;
+      border-top: 2px solid #e2e8f0;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .add-rows-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    .input-add-count {
+      width: 80px;
+      padding: 0.35rem 0.5rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 4px;
+      font-weight: 700;
+      text-align: center;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+    .input-add-count:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-sheet-add-rows {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.95rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+    .btn-sheet-add-rows:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .add-rows-presets {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-quick-add {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-quick-add:hover {
+      background: #eff6ff;
+      border-color: #60a5fa;
+      color: #1d4ed8;
+    }
+
+    .add-rows-stats {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    /* Floating Alert Banner when Rows Are Ending */
+    .floating-end-rows-pill {
+      position: fixed;
+      bottom: 75px;
+      right: 30px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1.1rem;
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.1);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+      animation: slideUpFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulseGreen 1.5s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    @keyframes slideUpFade {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .btn-floating-add-1000 {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.4);
+    }
+    .btn-floating-add-1000:hover {
+      background: #15803d;
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <a href="/" class="btn-back">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        CRM Dashboard
+      </a>
+      <div class="header-title-group">
+        <h1>
+          <span>📊</span>
+          <span>Bulk Sheet Grid Import</span>
+          <span class="header-badge">1000+ Entries</span>
+        </h1>
+      </div>
+    </div>
+    <div class="header-right">
+      <a id="btn-download-sample" href="/api/download-sample-csv?type=home_training&format=csv" class="btn-header" download>
+        📥 Download CSV Template
+      </a>
+      <button type="button" id="btn-undo-grid" class="btn-header" title="Undo last action (Ctrl+Z)" disabled>
+        ↩️ Undo (Ctrl+Z)
+      </button>
+      <button type="button" id="btn-redo-grid" class="btn-header" title="Redo last action (Ctrl+Y)" disabled>
+        ↪️ Redo (Ctrl+Y)
+      </button>
+      <button type="button" id="btn-add-1000-header" class="btn-header" title="Add 1,000 more empty rows to sheet">
+        ➕ Add 1,000 Rows
+      </button>
+      <button type="button" id="btn-copy-full-cell" class="btn-header" title="Copy full selected cell text to clipboard (Ctrl+C)">
+        📋 Copy Full Cell (Ctrl+C)
+      </button>
+      <button type="button" id="btn-fill-down" class="btn-header" title="Select a cell and click to fill value down to all rows (or drag bottom-right corner dot)">
+        ⬇️ Fill Down (Ctrl+D)
+      </button>
+      <button type="button" id="btn-paste-clipboard" class="btn-header">
+        📋 Paste from Clipboard
+      </button>
+      <button type="button" id="btn-clear-grid" class="btn-header">
+        🧹 Clear All
+      </button>
+    </div>
+  </header>
+
+  <!-- Sheet Option Toolbar (Single Standard Sheet) -->
+  <div class="category-toolbar">
+    <div class="cat-selector-group">
+      <span class="cat-label">Sheet Option:</span>
+      <div class="cat-btn active" style="cursor: default; pointer-events: none; font-weight: 800; background: #eff6ff; border-color: #2563eb; color: #1d4ed8;">
+        📋 Standard Leads Sheet (10 Columns)
+      </div>
+    </div>
+    <div class="toolbar-stats">
+      <span class="stat-pill" id="badge-columns-count">10 Columns</span>
+      <span class="stat-pill" id="badge-rows-count">0 Leads Ready</span>
+    </div>
+  </div>
+
+  <!-- Quick Paste Helper Banner -->
+  <div class="helper-banner">
+    <div>
+      💡 <strong>Google Sheets Drag-Fill:</strong> Select any cell, click &amp; <strong>drag the blue corner dot down</strong> to copy data into multiple rows (or <strong>double-click</strong> dot to fill all rows). Supports <strong>Ctrl+V</strong> paste &amp; <strong>Ctrl+D</strong> fill down!
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <button type="button" id="btn-quick-fill-down" style="background:#15803d; color:#ffffff; border:none; border-radius:4px; font-weight:700; cursor:pointer; font-size:0.75rem; padding:0.25rem 0.65rem;">
+        ⬇️ Fill Down
+      </button>
+      <button type="button" id="btn-toggle-raw-box" style="background:none; border:none; color:#15803d; font-weight:800; cursor:pointer; text-decoration:underline; font-size:0.8rem;">
+        Text Paste Box
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Raw Paste Panel -->
+  <div class="raw-paste-panel" id="raw-paste-panel">
+    <textarea class="raw-paste-textarea" id="raw-text-input" placeholder="Paste data copied from Excel / Google Sheets here, then click 'Populate Grid' below..."></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.4rem;">
+      <button type="button" id="btn-cancel-raw" class="btn-header" style="color:#0f172a; background:#e2e8f0;">Cancel</button>
+      <button type="button" id="btn-parse-raw" class="btn-header btn-header-primary">📥 Populate Grid with Pasted Text</button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Interactive Spreadsheet Container -->
+  <main class="grid-container" id="grid-container" tabindex="0">
+    <table class="excel-table" id="excel-table">
+      <thead id="excel-thead">
+        <!-- Generated dynamically based on category -->
+      </thead>
+      <tbody id="excel-tbody">
+        <!-- Dynamic editable rows -->
+      </tbody>
+    </table>
+    <!-- Google Sheets Auto-Fill Drag Handle Dot -->
+    <div id="grid-fill-handle" class="grid-fill-handle" title="Drag down to copy into multiple rows (or double-click to auto-fill)"></div>
+
+    <!-- Sales Person Dropdown Button & Popup Menu -->
+    <button type="button" id="grid-sp-dropdown-trigger" class="grid-sp-dropdown-btn" title="Choose Sales Person" tabindex="-1">
+      <svg width="10" height="6" viewBox="0 0 10 6" fill="currentColor">
+        <path d="M0 0.5L5 5.5L10 0.5H0Z" />
+      </svg>
+    </button>
+    <div id="grid-sp-dropdown-menu" class="grid-sp-dropdown-menu" tabindex="-1">
+      <div class="sp-menu-header">
+        <input type="text" id="sp-dropdown-search" class="sp-search-input" placeholder="Search sales person..." autocomplete="off">
+      </div>
+      <div class="sp-menu-list" id="sp-menu-list">
+        <!-- populated dynamically -->
+      </div>
+      <div class="sp-menu-footer">
+        <button type="button" id="sp-fill-all-btn" class="sp-fill-all-btn" title="Set this sales person for all populated rows">
+          ⚡ Assign to All Rows
+        </button>
+      </div>
+    </div>
+
+    <!-- Google Sheets Style Add Rows Footer Bar -->
+    <div class="google-sheets-add-rows" id="add-rows-container">
+      <div class="add-rows-left">
+        <span>Add</span>
+        <input type="number" id="input-add-rows-count" value="1000" min="10" max="10000" step="100" class="input-add-count" title="Number of rows to add">
+        <span>more rows at bottom.</span>
+        <button type="button" id="btn-add-more-rows" class="btn-sheet-add-rows">
+          ➕ Add Rows
+        </button>
+      </div>
+      <div class="add-rows-presets">
+        <span style="font-size:0.78rem; font-weight:700; color:#64748b;">Quick Add:</span>
+        <button type="button" class="btn-quick-add" data-count="100">+100</button>
+        <button type="button" class="btn-quick-add" data-count="500">+500</button>
+        <button type="button" class="btn-quick-add" data-count="1000">+1,000</button>
+        <button type="button" class="btn-quick-add" data-count="5000">+5,000</button>
+      </div>
+      <div class="add-rows-stats">
+        Total Sheet Rows: <strong id="lbl-total-sheet-rows" style="color:#0f172a; font-weight:800;">25</strong>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Smart Alert Banner when Rows Are Ending -->
+  <div id="floating-end-rows-pill" class="floating-end-rows-pill">
+    <span class="pulse-dot"></span>
+    <span>⚡ Rows ending soon (at row <strong id="floating-end-num">25</strong>)!</span>
+    <button type="button" id="btn-floating-add-1000" class="btn-floating-add-1000">
+      ➕ Add 1,000 More Rows
+    </button>
+  </div>
+
+  <!-- Bottom Sticky Action Bar -->
+  <footer class="bottom-footer">
+    <div class="footer-left">
+      <span style="font-size:0.88rem; font-weight:700; color:#334155;" id="footer-status-text">
+        Ready to import. Click in the table and press Ctrl+V to paste your rows.
+      </span>
+    </div>
+    <div class="footer-right">
+      <button type="button" class="btn-header" id="btn-footer-undo" style="display:none; color:#dc2626; border-color:#fca5a5; background:#fff5f5;">
+        ↩️ Undo Last Import
+      </button>
+      <button type="button" class="btn-primary-import" id="btn-import-now" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="btn-import-text">Import 0 Leads to CRM</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-message"></div>
+
+  <!-- Progress / Results Modal -->
+  <div class="progress-backdrop" id="progress-modal">
+    <div class="progress-card">
+      <h2 id="modal-status-title" style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; color:#0f172a;">
+        Importing Leads into CRM...
+      </h2>
+      <p id="modal-status-detail" style="font-size:0.85rem; color:#64748b; margin-top:0.35rem;">
+        Preparing database and synchronizing rows...
+      </p>
+
+      <div class="progress-bar-track" id="modal-progress-track">
+        <div class="progress-bar-fill" id="modal-progress-fill"></div>
+      </div>
+      <div id="modal-progress-pct" style="font-size:0.8rem; font-weight:800; color:#2563eb;">25%</div>
+
+      <!-- Result Card Area (Shown upon completion) -->
+      <div id="modal-result-area" style="display:none; margin-top:1rem; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:0.85rem;">
+        <div style="font-weight:800; font-size:0.95rem; color:#15803d; margin-bottom:0.5rem;" id="result-summary-text">
+          Import Complete!
+        </div>
+        <div style="font-size:0.82rem; color:#334155;" id="result-details-text"></div>
+        <div style="display:flex; gap:0.5rem; margin-top:1rem;">
+          <a href="/" class="btn-header btn-header-primary" style="flex:1; justify-content:center;">
+            📊 View in CRM Dashboard
+          </a>
+          <button type="button" id="modal-undo-btn" class="btn-header" style="color:#dc2626; border-color:#fca5a5; background:#fff5f5;">
+            ↩️ Undo Import
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Column definitions - Unified Single Standard Leads Sheet
+    const GRID_CONFIG = {
+      'Standard Leads Sheet': {
+        icon: '📋',
+        slug: 'standard',
+        columns: [
+          { label: 'Date', required: false, width: '130px' },
+          { label: 'Customer Name', required: true, width: '180px' },
+          { label: 'Contact Number', required: true, width: '150px' },
+          { label: 'City', required: false, width: '130px' },
+          { label: 'Sport / Program', required: false, width: '180px' },
+          { label: 'Preferred Slot', required: false, width: '150px' },
+          { label: 'Lead Stage', required: false, width: '140px' },
+          { label: 'Remarks', required: false, width: '220px' },
+          { label: 'Sales Person', required: false, width: '150px' },
+          { label: 'Amount Paid', required: false, width: '130px' }
+        ]
+      }
+    };
+    ['Home Training', 'Academy Leads (Meta Ad)', 'Pending Payment', 'Center Traffic', 'Fitness Tests Done', 'Website Leads'].forEach(k => {
+      GRID_CONFIG[k] = GRID_CONFIG['Standard Leads Sheet'];
+    });
+
+    let activeCategory = 'Standard Leads Sheet';
+    let currentJobId = null;
+
+    let salesPersonsList = [
+      'Unassigned',
+      'Shalu Thakur',
+      'Jyoti Chaudhry',
+      'Jyoti Kanaujia',
+      'Subi Kumari',
+      'Simranjeet Kaur',
+      'Khushi',
+      'Shivdutt',
+      'Manjeet',
+      'Rishab',
+      'Suhail Kanwar',
+      'Harpreet Kaur',
+      'Jagjeet Kaur'
+    ];
+
+    async function loadSalesPersons() {
+      try {
+        const res = await fetch('/api/sales-persons');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            const names = data.map(d => (typeof d === 'string' ? d : d.name)).filter(Boolean);
+            const cleanNames = names.filter(n => {
+              const s = n.trim().toLowerCase();
+              return s && s !== 'all' && s !== 'unassigned' && !/\d/.test(s);
+            });
+            salesPersonsList = ['Unassigned', ...Array.from(new Set(cleanNames))];
+          }
+        }
+      } catch (e) {
+        console.warn('Could not fetch sales persons:', e);
+      }
+    }
+    loadSalesPersons();
+
+    function getSalesPersonColIndex() {
+      const config = GRID_CONFIG[activeCategory];
+      if (!config || !config.columns) return -1;
+      return config.columns.findIndex(col => 
+        (col.label || '').trim().toLowerCase() === 'sales person'
+      );
+    }
+
+    function isSalesPersonCell(cell) {
+      if (!cell) return false;
+      const col = parseInt(cell.dataset.col);
+      return col === getSalesPersonColIndex();
+    }
+
+    const excelThead = document.getElementById('excel-thead');
+    const excelTbody = document.getElementById('excel-tbody');
+    const badgeRowsCount = document.getElementById('badge-rows-count');
+    const badgeColumnsCount = document.getElementById('badge-columns-count');
+    const btnImportNow = document.getElementById('btn-import-now');
+    const btnImportText = document.getElementById('btn-import-text');
+    const footerStatusText = document.getElementById('footer-status-text');
+    const btnDownloadSample = document.getElementById('btn-download-sample');
+    const toastEl = document.getElementById('toast-message');
+
+    function showToast(msg, type = 'info') {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.className = 'toast ' + type;
+      toastEl.style.display = 'flex';
+      setTimeout(() => { toastEl.style.display = 'none'; }, 3500);
+    }
+
+    function renderGridHeaders(category) {
+      const config = GRID_CONFIG[category];
+      if (!config) return;
+
+      if (btnDownloadSample) {
+        btnDownloadSample.href = `/api/download-sample-csv?type=${config.slug}&format=csv`;
+        btnDownloadSample.download = `TIDA_${category.replace(/\s+/g, '_')}_Sample.csv`;
+      }
+
+      if (badgeColumnsCount) {
+        badgeColumnsCount.textContent = `${config.columns.length} Columns`;
+      }
+
+      // 1. Letters Row
+      let rowLetters = '<tr class="row-letters"><th class="corner-th">#</th>';
+      config.columns.forEach((col, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        rowLetters += `<th style="width:${col.width};">${letter}</th>`;
+      });
+      rowLetters += '</tr>';
+
+      // 2. Titles Row
+      let rowTitles = '<tr class="row-titles"><th class="corner-th">№</th>';
+      config.columns.forEach((col) => {
+        const reqBadge = col.required ? ' <span style="color:#f87171;">*</span>' : '';
+        const isSp = (col.label || '').trim().toLowerCase() === 'sales person';
+        const dropdownBadge = isSp ? ' <span style="font-size:10px; color:#3b82f6; margin-left:4px;" title="Dropdown column">▼</span>' : '';
+        rowTitles += `<th style="width:${col.width};">${escapeHtml(col.label)}${reqBadge}${dropdownBadge}</th>`;
+      });
+      rowTitles += '</tr>';
+
+      excelThead.innerHTML = rowLetters + rowTitles;
+    }
+
+    // High performance DOM generation with DocumentFragment
+    function populateRows(dataRows, colCount) {
+      const spColIdx = getSalesPersonColIndex();
+      const totalCount = Math.max(25, dataRows.length + 5);
+      const fragment = document.createDocumentFragment();
+
+      for (let r = 0; r < totalCount; r++) {
+        const tr = document.createElement('tr');
+        const rowData = dataRows[r] || [];
+
+        const tdNum = document.createElement('td');
+        tdNum.className = 'row-num-td';
+        tdNum.textContent = r + 1;
+        tr.appendChild(tdNum);
+
+        for (let c = 0; c < colCount; c++) {
+          const td = document.createElement('td');
+          td.className = 'excel-cell';
+          if (c === spColIdx) {
+            td.classList.add('sp-col-cell');
+            td.title = 'Click to choose Sales Person';
+          }
+          td.contentEditable = 'true';
+          td.dataset.row = r;
+          td.dataset.col = c;
+          if (rowData[c] !== undefined && rowData[c] !== null) {
+            td.textContent = String(rowData[c]);
+          }
+          tr.appendChild(td);
+        }
+        fragment.appendChild(tr);
+      }
+
+      excelTbody.innerHTML = '';
+      excelTbody.appendChild(fragment);
+      updateRowCount();
+      updateTotalSheetRowsLabel();
+      checkRowsEndingCondition();
+    }
+
+    // ==========================================================================
+    // Multi-Level Undo / Redo Engine (Ctrl+Z & Ctrl+Y)
+    // ==========================================================================
+    const undoStack = [];
+    const redoStack = [];
+    const MAX_UNDO = 50;
+    const btnUndoGrid = document.getElementById('btn-undo-grid');
+    const btnRedoGrid = document.getElementById('btn-redo-grid');
+
+    function updateUndoButtonUI() {
+      if (btnUndoGrid) {
+        btnUndoGrid.disabled = (undoStack.length === 0);
+        btnUndoGrid.style.opacity = (undoStack.length === 0) ? '0.45' : '1';
+        btnUndoGrid.style.cursor = (undoStack.length === 0) ? 'not-allowed' : 'pointer';
+      }
+      if (btnRedoGrid) {
+        btnRedoGrid.disabled = (redoStack.length === 0);
+        btnRedoGrid.style.opacity = (redoStack.length === 0) ? '0.45' : '1';
+        btnRedoGrid.style.cursor = (redoStack.length === 0) ? 'not-allowed' : 'pointer';
+      }
+    }
+
+    function getGridSnapshot() {
+      const trs = excelTbody.querySelectorAll('tr');
+      const snapshot = [];
+      trs.forEach(tr => {
+        const cells = tr.querySelectorAll('td.excel-cell');
+        const row = [];
+        cells.forEach(c => row.push(c.textContent));
+        snapshot.push(row);
+      });
+      return snapshot;
+    }
+
+    function saveUndoState() {
+      const snap = getGridSnapshot();
+      if (undoStack.length > 0) {
+        const last = undoStack[undoStack.length - 1];
+        if (JSON.stringify(last) === JSON.stringify(snap)) return;
+      }
+      undoStack.push(snap);
+      if (undoStack.length > MAX_UNDO) undoStack.shift();
+      redoStack.length = 0;
+      updateUndoButtonUI();
+    }
+
+    function restoreGridSnapshot(snapshot) {
+      if (!snapshot || !Array.isArray(snapshot)) return;
+      const currentTotal = excelTbody.querySelectorAll('tr').length;
+
+      // Expand rows if snapshot has more rows
+      if (snapshot.length > currentTotal) {
+        addMoreRows(snapshot.length - currentTotal, false);
+      } else if (snapshot.length < currentTotal) {
+        // If snapshot has fewer rows (e.g. undoing "Add 1,000 Rows"), remove extra rows!
+        const trsArray = Array.from(excelTbody.querySelectorAll('tr'));
+        for (let i = snapshot.length; i < trsArray.length; i++) {
+          trsArray[i].remove();
+        }
+      }
+
+      const trs = excelTbody.querySelectorAll('tr');
+      trs.forEach((tr, rIdx) => {
+        const cells = tr.querySelectorAll('td.excel-cell');
+        const rowData = snapshot[rIdx];
+        cells.forEach((td, cIdx) => {
+          const val = rowData ? (rowData[cIdx] !== undefined ? rowData[cIdx] : '') : '';
+          td.textContent = val;
+        });
+      });
+
+      updateRowCount();
+      updateTotalSheetRowsLabel();
+      checkRowsEndingCondition();
+      if (activeGridCell && activeGridCell.isConnected) updateFillHandlePosition(activeGridCell);
+    }
+
+    function undo() {
+      if (undoStack.length === 0) {
+        showToast('Nothing to undo', 'info');
+        return;
+      }
+      clearTimeout(typingUndoTimer);
+      isTypingInCell = false;
+      const current = getGridSnapshot();
+      redoStack.push(current);
+      const prev = undoStack.pop();
+      restoreGridSnapshot(prev);
+      updateUndoButtonUI();
+      showToast('↩️ Undone (Ctrl+Z)', 'info');
+    }
+
+    function redo() {
+      if (redoStack.length === 0) {
+        showToast('Nothing to redo', 'info');
+        return;
+      }
+      clearTimeout(typingUndoTimer);
+      isTypingInCell = false;
+      const current = getGridSnapshot();
+      undoStack.push(current);
+      const next = redoStack.pop();
+      restoreGridSnapshot(next);
+      updateUndoButtonUI();
+      showToast('↪️ Redone (Ctrl+Y)', 'info');
+    }
+
+    if (btnUndoGrid) btnUndoGrid.addEventListener('click', undo);
+    if (btnRedoGrid) btnRedoGrid.addEventListener('click', redo);
+
+    function updateTotalSheetRowsLabel() {
+      const trs = excelTbody.querySelectorAll('tr');
+      const total = trs.length;
+      const lbl = document.getElementById('lbl-total-sheet-rows');
+      if (lbl) lbl.textContent = total.toLocaleString();
+      const endNumSpan = document.getElementById('floating-end-num');
+      if (endNumSpan) endNumSpan.textContent = total.toLocaleString();
+    }
+
+    function addMoreRows(count = 1000, saveUndo = true) {
+      if (saveUndo) saveUndoState();
+      count = parseInt(count);
+      if (isNaN(count) || count <= 0) count = 1000;
+      if (count > 25000) count = 25000;
+
+      const currentTotal = excelTbody.querySelectorAll('tr').length;
+      const colCount = GRID_CONFIG[activeCategory].columns.length;
+      const spColIdx = getSalesPersonColIndex();
+      const fragment = document.createDocumentFragment();
+
+      for (let r = currentTotal; r < currentTotal + count; r++) {
+        const tr = document.createElement('tr');
+
+        const tdNum = document.createElement('td');
+        tdNum.className = 'row-num-td';
+        tdNum.textContent = r + 1;
+        tr.appendChild(tdNum);
+
+        for (let c = 0; c < colCount; c++) {
+          const td = document.createElement('td');
+          td.className = 'excel-cell';
+          if (c === spColIdx) {
+            td.classList.add('sp-col-cell');
+            td.title = 'Click to choose Sales Person';
+          }
+          td.contentEditable = 'true';
+          td.dataset.row = r;
+          td.dataset.col = c;
+          tr.appendChild(td);
+        }
+        fragment.appendChild(tr);
+      }
+
+      excelTbody.appendChild(fragment);
+      updateRowCount();
+      updateTotalSheetRowsLabel();
+      checkRowsEndingCondition();
+
+      if (saveUndo) {
+        showToast(`✅ Added ${count.toLocaleString()} more rows! (Total: ${(currentTotal + count).toLocaleString()} rows)`, 'success');
+      }
+    }
+
+    function checkRowsEndingCondition() {
+      const floatingPill = document.getElementById('floating-end-rows-pill');
+      if (!floatingPill) return;
+
+      const totalRows = excelTbody.querySelectorAll('tr').length;
+      if (totalRows === 0) {
+        floatingPill.style.display = 'none';
+        return;
+      }
+
+      const endNumSpan = document.getElementById('floating-end-num');
+      if (endNumSpan) endNumSpan.textContent = totalRows.toLocaleString();
+
+      // Check remaining scroll height to bottom of table container
+      const scrollRemaining = gridContainer.scrollHeight - gridContainer.scrollTop - gridContainer.clientHeight;
+      const isNearScrollBottom = scrollRemaining < 350;
+
+      // Check if user is typing/clicking in the bottom 8 rows
+      let isNearActiveRow = false;
+      if (activeGridCell) {
+        const activeRow = parseInt(activeGridCell.dataset.row);
+        if (!isNaN(activeRow) && (totalRows - activeRow) <= 8) {
+          isNearActiveRow = true;
+        }
+      }
+
+      // Check if populated data has reached near the total row count
+      const filledCount = parseInt(badgeRowsCount?.dataset?.filled || '0');
+      const isNearFilledLimit = (totalRows - filledCount) <= 8 && filledCount > 0;
+
+      if (isNearScrollBottom || isNearActiveRow || isNearFilledLimit) {
+        floatingPill.style.display = 'flex';
+      } else {
+        floatingPill.style.display = 'none';
+      }
+    }
+
+    function updateRowCount() {
+      const trs = excelTbody.querySelectorAll('tr');
+      let filledCount = 0;
+
+      trs.forEach(tr => {
+        const cells = tr.querySelectorAll('td.excel-cell');
+        const hasText = Array.from(cells).some(c => c.textContent.trim().length > 0);
+        if (hasText) filledCount++;
+      });
+
+      if (badgeRowsCount) {
+        badgeRowsCount.dataset.filled = filledCount;
+        badgeRowsCount.textContent = filledCount === 1 ? '1 Lead Ready' : `${filledCount.toLocaleString()} Leads Ready`;
+        badgeRowsCount.className = filledCount > 0 ? 'stat-pill success' : 'stat-pill';
+      }
+
+      if (btnImportText) {
+        btnImportText.textContent = filledCount > 0
+          ? `Import ${filledCount.toLocaleString()} Leads to CRM`
+          : 'Import 0 Leads to CRM';
+      }
+
+      if (btnImportNow) {
+        btnImportNow.disabled = (filledCount === 0);
+      }
+
+      if (footerStatusText) {
+        footerStatusText.innerHTML = filledCount > 0
+          ? `<strong>${filledCount.toLocaleString()} leads detected.</strong> Ready to import into ${escapeHtml(activeCategory)}.`
+          : 'Ready to import. Click in the table and press <strong>Ctrl+V</strong> to paste.';
+      }
+
+      updateTotalSheetRowsLabel();
+      checkRowsEndingCondition();
+
+      return filledCount;
+    }
+
+    // High-performance clipboard parser supporting cell-targeted paste (e.g. Column B)
+    function parseAndFillGrid(text, targetStartRow = null, targetStartCol = null) {
+      if (!text || !text.trim()) return;
+      const config = GRID_CONFIG[activeCategory];
+      const maxCols = config.columns.length;
+
+      let startRow = 0;
+      let startCol = 0;
+
+      if (targetStartRow !== null && targetStartCol !== null) {
+        startRow = targetStartRow;
+        startCol = targetStartCol;
+      } else if (activeGridCell) {
+        startRow = parseInt(activeGridCell.dataset.row) || 0;
+        startCol = parseInt(activeGridCell.dataset.col) || 0;
+      } else if (document.activeElement && document.activeElement.closest && document.activeElement.closest('td.excel-cell')) {
+        const c = document.activeElement.closest('td.excel-cell');
+        startRow = parseInt(c.dataset.row) || 0;
+        startCol = parseInt(c.dataset.col) || 0;
+      }
+
+      const lines = text.trim().split(/\r\n|\n|\r/);
+      if (lines.length === 0) return;
+
+      const isTab = lines[0].includes('\t');
+      const parsedRows = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line.trim()) continue;
+        let cols = isTab ? line.split('\t') : line.split(',');
+        cols = cols.map(c => c.trim().replace(/^["']|["']$/g, ''));
+        parsedRows.push(cols);
+      }
+
+      if (parsedRows.length === 0) return;
+
+      // Detect header row if pasting at row 0
+      let dataRows = parsedRows;
+      if (startRow === 0) {
+        const firstLineLower = parsedRows[0].join(' ').toLowerCase();
+        const headerKeywords = ['name', 'phone', 'contact', 'email', 'date', 'stage', 'program', 'sport', 'package', 'slot', 'remarks', 'city', 'sales', 'amount', 'center'];
+        const isHeader = headerKeywords.some(k => firstLineLower.includes(k));
+        if (isHeader) {
+          dataRows = parsedRows.slice(1);
+          if (dataRows.length === 0) {
+            showToast('Only header row detected. Please paste data rows.', 'error');
+            return;
+          }
+        }
+      }
+
+      // Save undo snapshot before modifying cells!
+      saveUndoState();
+
+      // Ensure enough rows exist to hold all pasted rows
+      const currentTotal = excelTbody.querySelectorAll('tr').length;
+      const requiredRows = startRow + dataRows.length;
+      if (requiredRows > currentTotal) {
+        addMoreRows(requiredRows - currentTotal, false);
+      }
+
+      // Populate cells starting exactly from (startRow, startCol)!
+      let count = 0;
+      for (let r = 0; r < dataRows.length; r++) {
+        const targetRow = startRow + r;
+        const rowData = dataRows[r];
+
+        for (let c = 0; c < rowData.length; c++) {
+          const targetCol = startCol + c;
+          if (targetCol >= maxCols) break;
+
+          const cell = excelTbody.querySelector(`td.excel-cell[data-row="${targetRow}"][data-col="${targetCol}"]`);
+          if (cell) {
+            cell.textContent = String(rowData[c] || '');
+            count++;
+          }
+        }
+      }
+
+      updateRowCount();
+      updateTotalSheetRowsLabel();
+      checkRowsEndingCondition();
+
+      // Update selection to the target start cell
+      const activeCellAfter = excelTbody.querySelector(`td.excel-cell[data-row="${startRow}"][data-col="${startCol}"]`);
+      if (activeCellAfter) selectCell(activeCellAfter, false);
+
+      const colName = config.columns[startCol] ? config.columns[startCol].label : `Col ${startCol + 1}`;
+      showToast(`📋 Pasted ${dataRows.length.toLocaleString()} rows into ${colName} (Row ${startRow + 1})! Press Ctrl+Z to undo.`, 'success');
+
+      // Hide raw text box if visible
+      const rawPanel = document.getElementById('raw-paste-panel');
+      if (rawPanel) rawPanel.style.display = 'none';
+      const rawInput = document.getElementById('raw-text-input');
+      if (rawInput) rawInput.value = '';
+    }
+
+    // Global Paste Listener (Ctrl+V)
+    window.addEventListener('paste', (e) => {
+      // Don't intercept if user is typing in raw text box
+      if (e.target && e.target.id === 'raw-text-input') return;
+      const clipText = (e.clipboardData || window.clipboardData).getData('text');
+      if (clipText) {
+        e.preventDefault();
+        const targetCell = (e.target && e.target.closest) ? e.target.closest('td.excel-cell') : (activeGridCell || (document.activeElement && document.activeElement.closest && document.activeElement.closest('td.excel-cell')));
+        const sRow = targetCell ? (parseInt(targetCell.dataset.row) || 0) : (activeGridCell ? parseInt(activeGridCell.dataset.row) || 0 : 0);
+        const sCol = targetCell ? (parseInt(targetCell.dataset.col) || 0) : (activeGridCell ? parseInt(activeGridCell.dataset.col) || 0 : 0);
+        parseAndFillGrid(clipText, sRow, sCol);
+      }
+    });
+
+    // Category button click switcher
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleSalesPersonMenu(false);
+        if (spDropdownTrigger) spDropdownTrigger.style.display = 'none';
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        renderGridHeaders(activeCategory);
+        populateRows([], GRID_CONFIG[activeCategory].columns.length);
+      });
+    });
+
+    // Paste from Clipboard Button
+    document.getElementById('btn-paste-clipboard').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          const targetCell = activeGridCell || (document.activeElement && document.activeElement.closest && document.activeElement.closest('td.excel-cell'));
+          const sRow = targetCell ? (parseInt(targetCell.dataset.row) || 0) : 0;
+          const sCol = targetCell ? (parseInt(targetCell.dataset.col) || 0) : 0;
+          parseAndFillGrid(text, sRow, sCol);
+        } else {
+          showToast('Clipboard is empty', 'error');
+        }
+      } catch (err) {
+        // Fallback: show raw text box
+        document.getElementById('raw-paste-panel').style.display = 'block';
+        document.getElementById('raw-text-input').focus();
+        showToast('Please paste data into the text box below (Ctrl+V)', 'info');
+      }
+    });
+
+    // Clear Grid Button
+    document.getElementById('btn-clear-grid').addEventListener('click', () => {
+      if (confirm('Are you sure you want to clear all rows?')) {
+        saveUndoState();
+        populateRows([], GRID_CONFIG[activeCategory].columns.length);
+        showToast('Grid cleared (Press Ctrl+Z to undo)', 'info');
+      }
+    });
+
+    // Raw Textarea Toggle
+    document.getElementById('btn-toggle-raw-box').addEventListener('click', () => {
+      const panel = document.getElementById('raw-paste-panel');
+      const isHidden = panel.style.display === 'none' || !panel.style.display;
+      panel.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) document.getElementById('raw-text-input').focus();
+    });
+
+    document.getElementById('btn-cancel-raw').addEventListener('click', () => {
+      document.getElementById('raw-paste-panel').style.display = 'none';
+    });
+
+    document.getElementById('btn-parse-raw').addEventListener('click', () => {
+      const val = document.getElementById('raw-text-input').value;
+      if (!val.trim()) {
+        showToast('Please paste data into text box first', 'error');
+        return;
+      }
+      parseAndFillGrid(val);
+    });
+
+    // Table typing live updates
+    excelTbody.addEventListener('input', () => {
+      updateRowCount();
+      if (activeGridCell) updateFillHandlePosition(activeGridCell);
+    });
+
+    // ==========================================================================
+    // Google Sheets Style Pull-Down Drag-Fill & Full Cell Copy Feature
+    // ==========================================================================
+    const gridContainer = document.getElementById('grid-container');
+    const fillHandle = document.getElementById('grid-fill-handle');
+    let activeGridCell = null;
+    let isDraggingHandle = false;
+    let dragSourceCell = null;
+    let dragStartRow = -1;
+    let dragTargetRow = -1;
+    let dragCol = -1;
+
+    // Ensure fillHandle is child of gridContainer (never inside td) and non-editable
+    if (fillHandle) {
+      fillHandle.setAttribute('contenteditable', 'false');
+      fillHandle.setAttribute('tabindex', '-1');
+      if (gridContainer && !gridContainer.contains(fillHandle)) {
+        gridContainer.appendChild(fillHandle);
+      }
+    }
+
+    function updateFillHandlePosition(cell) {
+      if (!cell || !fillHandle || !gridContainer) {
+        if (fillHandle) fillHandle.style.display = 'none';
+        return;
+      }
+      activeGridCell = cell;
+      const cellRect = cell.getBoundingClientRect();
+      const contRect = gridContainer.getBoundingClientRect();
+
+      // Check if cell is within the visible viewport of gridContainer
+      if (cellRect.bottom < contRect.top || cellRect.top > contRect.bottom ||
+          cellRect.right < contRect.left || cellRect.left > contRect.right) {
+        fillHandle.style.display = 'none';
+        return;
+      }
+
+      // Position handle precisely at bottom-right corner of the active cell
+      const left = cellRect.right - contRect.left + gridContainer.scrollLeft - 5;
+      const top = cellRect.bottom - contRect.top + gridContainer.scrollTop - 5;
+
+      fillHandle.style.left = `${left}px`;
+      fillHandle.style.top = `${top}px`;
+      fillHandle.style.display = 'block';
+    }
+
+    // ==========================================================================
+    // Sales Person Column Dropdown Controller
+    // ==========================================================================
+    const spDropdownTrigger = document.getElementById('grid-sp-dropdown-trigger');
+    const spDropdownMenu = document.getElementById('grid-sp-dropdown-menu');
+    const spDropdownSearch = document.getElementById('sp-dropdown-search');
+    const spMenuList = document.getElementById('sp-menu-list');
+    const spFillAllBtn = document.getElementById('sp-fill-all-btn');
+
+    if (spDropdownTrigger && gridContainer && !gridContainer.contains(spDropdownTrigger)) {
+      gridContainer.appendChild(spDropdownTrigger);
+    }
+    if (spDropdownMenu && gridContainer && !gridContainer.contains(spDropdownMenu)) {
+      gridContainer.appendChild(spDropdownMenu);
+    }
+
+    function renderSalesPersonOptions(filter = '') {
+      if (!spMenuList) return;
+      const q = filter.trim().toLowerCase();
+      const filtered = salesPersonsList.filter(name => !q || name.toLowerCase().includes(q));
+
+      if (filtered.length === 0) {
+        spMenuList.innerHTML = '<div style="padding:10px 12px; color:#94a3b8; font-size:12px; text-align:center;">No matching sales person</div>';
+        return;
+      }
+
+      const currentVal = activeGridCell ? activeGridCell.textContent.trim().toLowerCase() : '';
+      let html = '';
+      filtered.forEach((name, idx) => {
+        const isSelected = name.toLowerCase() === currentVal;
+        const icon = name === 'Unassigned' ? '⚪' : '👤';
+        html += `
+          <div class="sp-dropdown-item ${isSelected ? 'active' : ''} ${idx === 0 && q ? 'highlighted' : ''}" data-name="${escapeHtml(name)}">
+            <span class="sp-item-icon">${icon}</span>
+            <span class="sp-item-name" style="flex:1;">${escapeHtml(name)}</span>
+            ${isSelected ? '<span style="color:#2563eb; font-weight:bold; font-size:11px;">✓</span>' : ''}
+          </div>
+        `;
+      });
+      spMenuList.innerHTML = html;
+
+      spMenuList.querySelectorAll('.sp-dropdown-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const name = item.dataset.name;
+          selectSalesPersonValue(name);
+        });
+      });
+    }
+
+    function selectSalesPersonValue(name) {
+      if (!activeGridCell || !isSalesPersonCell(activeGridCell)) return;
+      saveUndoState();
+      activeGridCell.textContent = name;
+      updateRowCount();
+      updateFillHandlePosition(activeGridCell);
+      updateSalesPersonDropdownPosition(activeGridCell);
+      toggleSalesPersonMenu(false);
+      activeGridCell.focus();
+      showToast(`Assigned "${name}" (Double-click blue dot to fill down)`, 'success');
+    }
+
+    function toggleSalesPersonMenu(show) {
+      if (!spDropdownMenu) return;
+      if (show === undefined) {
+        show = spDropdownMenu.style.display !== 'flex';
+      }
+      if (show && activeGridCell && isSalesPersonCell(activeGridCell)) {
+        renderSalesPersonOptions('');
+        const cellRect = activeGridCell.getBoundingClientRect();
+        const contRect = gridContainer.getBoundingClientRect();
+
+        let left = cellRect.left - contRect.left + gridContainer.scrollLeft;
+        let top = cellRect.bottom - contRect.top + gridContainer.scrollTop + 1;
+        const width = Math.max(220, cellRect.width);
+
+        spDropdownMenu.style.left = `${left}px`;
+        spDropdownMenu.style.top = `${top}px`;
+        spDropdownMenu.style.width = `${width}px`;
+        spDropdownMenu.style.display = 'flex';
+
+        if (spDropdownSearch) {
+          spDropdownSearch.value = '';
+          renderSalesPersonOptions('');
+          setTimeout(() => spDropdownSearch.focus(), 60);
+        }
+      } else {
+        spDropdownMenu.style.display = 'none';
+      }
+    }
+
+    function updateSalesPersonDropdownPosition(cell) {
+      if (!cell || !isSalesPersonCell(cell) || !gridContainer || !spDropdownTrigger) {
+        if (spDropdownTrigger) spDropdownTrigger.style.display = 'none';
+        if (spDropdownMenu) spDropdownMenu.style.display = 'none';
+        return;
+      }
+      const cellRect = cell.getBoundingClientRect();
+      const contRect = gridContainer.getBoundingClientRect();
+
+      // Check if within visible viewport
+      if (cellRect.bottom < contRect.top || cellRect.top > contRect.bottom ||
+          cellRect.right < contRect.left || cellRect.left > contRect.right) {
+        spDropdownTrigger.style.display = 'none';
+        spDropdownMenu.style.display = 'none';
+        return;
+      }
+
+      const left = cellRect.right - contRect.left + gridContainer.scrollLeft - 22;
+      const top = cellRect.top - contRect.top + gridContainer.scrollTop + 2;
+      const height = Math.max(18, cellRect.height - 4);
+
+      spDropdownTrigger.style.left = `${left}px`;
+      spDropdownTrigger.style.top = `${top}px`;
+      spDropdownTrigger.style.height = `${height}px`;
+      spDropdownTrigger.style.display = 'flex';
+
+      if (spDropdownMenu.style.display === 'flex') {
+        const menuLeft = Math.max(0, cellRect.left - contRect.left + gridContainer.scrollLeft);
+        const menuTop = cellRect.bottom - contRect.top + gridContainer.scrollTop + 1;
+        const width = Math.max(220, cellRect.width);
+        spDropdownMenu.style.left = `${menuLeft}px`;
+        spDropdownMenu.style.top = `${menuTop}px`;
+        spDropdownMenu.style.width = `${width}px`;
+      }
+    }
+
+    function fillSalesPersonToAllRows() {
+      let name = activeGridCell ? activeGridCell.textContent.trim() : '';
+      if (!name) {
+        name = 'Unassigned';
+      }
+      const spCol = getSalesPersonColIndex();
+      if (spCol === -1) return;
+
+      saveUndoState();
+      const trs = excelTbody.querySelectorAll('tr');
+      let filled = 0;
+      trs.forEach((tr) => {
+        const cells = tr.querySelectorAll('td.excel-cell');
+        const hasData = Array.from(cells).some((c, idx) => idx !== spCol && c.textContent.trim().length > 0);
+        if (hasData && cells[spCol]) {
+          cells[spCol].textContent = name;
+          filled++;
+        }
+      });
+
+      if (filled === 0) {
+        // Fallback: fill first 25 rows
+        trs.forEach((tr, rIdx) => {
+          if (rIdx < 25) {
+            const cells = tr.querySelectorAll('td.excel-cell');
+            if (cells[spCol]) {
+              cells[spCol].textContent = name;
+              filled++;
+            }
+          }
+        });
+      }
+
+      updateRowCount();
+      toggleSalesPersonMenu(false);
+      showToast(`Assigned "${name}" across ${filled} rows!`, 'success');
+    }
+
+    if (spDropdownTrigger) {
+      spDropdownTrigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleSalesPersonMenu();
+      });
+    }
+
+    if (spDropdownSearch) {
+      spDropdownSearch.addEventListener('input', (e) => {
+        renderSalesPersonOptions(e.target.value);
+      });
+      spDropdownSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          toggleSalesPersonMenu(false);
+          if (activeGridCell) activeGridCell.focus();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const first = spMenuList ? spMenuList.querySelector('.sp-dropdown-item') : null;
+          if (first) {
+            selectSalesPersonValue(first.dataset.name);
+          }
+        }
+      });
+    }
+
+    if (spFillAllBtn) {
+      spFillAllBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        fillSalesPersonToAllRows();
+      });
+    }
+
+    document.addEventListener('mousedown', (e) => {
+      if (spDropdownMenu && spDropdownMenu.style.display === 'flex') {
+        if (!e.target.closest('#grid-sp-dropdown-menu') &&
+            !e.target.closest('#grid-sp-dropdown-trigger') &&
+            !e.target.closest('td.excel-cell.sp-col-cell')) {
+          toggleSalesPersonMenu(false);
+        }
+      }
+    });
+
+    function getCleanCellText(cell) {
+      if (!cell) return '';
+      return cell.textContent.replace(/\u00a0/g, ' ').trim();
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`📋 Copied full cell: "${text}"`, 'success');
+      } catch (e) {
+        showToast('Failed to copy cell', 'error');
+      }
+      ta.remove();
+    }
+
+    function copyCellToClipboard(cell) {
+      if (!cell) return;
+      const fullVal = getCleanCellText(cell);
+      if (!fullVal) {
+        showToast('Selected cell is empty', 'info');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullVal).then(() => {
+          showToast(`📋 Copied full cell: "${fullVal}"`, 'success');
+        }).catch(() => {
+          fallbackCopyText(fullVal);
+        });
+      } else {
+        fallbackCopyText(fullVal);
+      }
+    }
+
+    function highlightFullCellText(cell) {
+      if (!cell) return;
+      setTimeout(() => {
+        try {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (e) {}
+      }, 15);
+    }
+
+    function selectCell(cell, highlightText = false) {
+      if (!cell) return;
+      document.querySelectorAll('.excel-cell.cell-selected').forEach(c => c.classList.remove('cell-selected'));
+      cell.classList.add('cell-selected');
+      activeGridCell = cell;
+
+      updateFillHandlePosition(cell);
+      updateSalesPersonDropdownPosition(cell);
+
+      if (highlightText) {
+        highlightFullCellText(cell);
+      }
+      checkRowsEndingCondition();
+    }
+
+    // Cell selection & focus tracking
+    excelTbody.addEventListener('click', (e) => {
+      if (e.target.closest('.grid-fill-handle') || e.target.closest('#grid-sp-dropdown-trigger') || e.target.closest('#grid-sp-dropdown-menu')) return;
+      const cell = e.target.closest('td.excel-cell');
+      if (cell) {
+        selectCell(cell, false);
+        if (isSalesPersonCell(cell)) {
+          toggleSalesPersonMenu(true);
+        } else {
+          toggleSalesPersonMenu(false);
+        }
+      }
+    });
+
+    excelTbody.addEventListener('dblclick', (e) => {
+      if (e.target.closest('.grid-fill-handle') || e.target.closest('#grid-sp-dropdown-trigger') || e.target.closest('#grid-sp-dropdown-menu')) return;
+      const cell = e.target.closest('td.excel-cell');
+      if (cell) {
+        highlightFullCellText(cell);
+      }
+    });
+
+    excelTbody.addEventListener('contextmenu', (e) => {
+      const cell = e.target.closest('td.excel-cell');
+      if (cell) {
+        selectCell(cell, true);
+      }
+    });
+
+    excelTbody.addEventListener('focusin', (e) => {
+      const cell = e.target.closest('td.excel-cell');
+      if (cell && cell !== activeGridCell) {
+        selectCell(cell, false);
+      }
+    });
+
+    // Keyboard shortcuts inside cells
+    excelTbody.addEventListener('keydown', (e) => {
+      const cell = e.target.closest('td.excel-cell');
+      if (!cell) return;
+
+      // Alt+ArrowDown or F4 -> Open Sales Person Dropdown
+      if ((e.altKey && e.key === 'ArrowDown') || (isSalesPersonCell(cell) && (e.key === 'F4' || (e.key === ' ' && !cell.textContent.trim())))) {
+        e.preventDefault();
+        toggleSalesPersonMenu(true);
+        return;
+      }
+
+      // Ctrl+A / Cmd+A -> Select ONLY this cell's full text
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'a' || e.key === 'A')) {
+        e.preventDefault();
+        highlightFullCellText(cell);
+        return;
+      }
+
+      // Ctrl+C / Cmd+C -> Direct copy full cell
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C')) {
+        const fullVal = getCleanCellText(cell);
+        if (fullVal) {
+          const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+          if (!sel || sel === fullVal) {
+            e.preventDefault();
+            copyCellToClipboard(cell);
+          }
+        }
+      }
+    });
+
+    // Global copy event listener fallback
+    document.addEventListener('copy', (e) => {
+      const targetCell = activeGridCell || document.querySelector('td.excel-cell:focus, td.excel-cell.cell-selected');
+      if (targetCell && document.activeElement && (document.activeElement.closest('.excel-table') || document.activeElement === document.body)) {
+        const fullVal = getCleanCellText(targetCell);
+        if (fullVal) {
+          const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+          const textToCopy = (sel.length > 0 && sel !== fullVal && targetCell.textContent.includes(sel)) ? sel : fullVal;
+          if (e.clipboardData) {
+            e.preventDefault();
+            e.clipboardData.setData('text/plain', textToCopy);
+            showToast(`📋 Copied full cell: "${textToCopy}"`, 'success');
+          }
+        }
+      }
+    });
+
+    // Dedicated Copy Full Cell Button in Header
+    const btnCopyFullCell = document.getElementById('btn-copy-full-cell');
+    if (btnCopyFullCell) {
+      btnCopyFullCell.addEventListener('click', () => {
+        if (!activeGridCell) {
+          showToast('Please click a cell first to select it', 'info');
+          return;
+        }
+        const fullVal = getCleanCellText(activeGridCell);
+        if (!fullVal) {
+          showToast('Selected cell is empty', 'info');
+          return;
+        }
+        navigator.clipboard.writeText(fullVal).then(() => {
+          showToast(`📋 Copied full cell: "${fullVal}"`, 'success');
+        }).catch(() => {
+          showToast('Clipboard access denied', 'error');
+        });
+      });
+    }
+
+    // Add More Rows Buttons Listeners
+    const btnAdd1000Header = document.getElementById('btn-add-1000-header');
+    if (btnAdd1000Header) {
+      btnAdd1000Header.addEventListener('click', () => addMoreRows(1000));
+    }
+
+    const btnFloatingAdd1000 = document.getElementById('btn-floating-add-1000');
+    if (btnFloatingAdd1000) {
+      btnFloatingAdd1000.addEventListener('click', () => {
+        addMoreRows(1000);
+      });
+    }
+
+    const btnAddMoreRows = document.getElementById('btn-add-more-rows');
+    if (btnAddMoreRows) {
+      btnAddMoreRows.addEventListener('click', () => {
+        const inp = document.getElementById('input-add-rows-count');
+        const count = inp ? parseInt(inp.value) || 1000 : 1000;
+        addMoreRows(count);
+      });
+    }
+
+    document.querySelectorAll('.btn-quick-add').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const count = parseInt(btn.dataset.count) || 1000;
+        addMoreRows(count);
+      });
+    });
+
+    if (gridContainer) {
+      gridContainer.addEventListener('scroll', () => {
+        if (activeGridCell) {
+          updateFillHandlePosition(activeGridCell);
+          updateSalesPersonDropdownPosition(activeGridCell);
+        }
+        checkRowsEndingCondition();
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (activeGridCell) {
+        updateFillHandlePosition(activeGridCell);
+        updateSalesPersonDropdownPosition(activeGridCell);
+      }
+    });
+
+    // Dragging mouse events
+    if (fillHandle) {
+      fillHandle.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!activeGridCell) return;
+
+        isDraggingHandle = true;
+        dragSourceCell = activeGridCell;
+        dragStartRow = parseInt(activeGridCell.dataset.row);
+        dragTargetRow = dragStartRow;
+        dragCol = parseInt(activeGridCell.dataset.col);
+
+        document.body.style.userSelect = 'none';
+        document.body.style.cursor = 'crosshair';
+      });
+
+      // Double-click to auto-fill down to last populated row (Google Sheets standard!)
+      fillHandle.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        autoFillDownToLastPopulated();
+      });
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDraggingHandle || !dragSourceCell) return;
+
+      const hoveredElem = document.elementFromPoint(e.clientX, e.clientY);
+      const targetCell = hoveredElem ? hoveredElem.closest('td.excel-cell') : null;
+
+      if (targetCell) {
+        const row = parseInt(targetCell.dataset.row);
+        if (!isNaN(row)) {
+          dragTargetRow = row;
+          highlightDragRange(dragStartRow, dragTargetRow, dragCol);
+        }
+      }
+    });
+
+    function highlightDragRange(startR, endR, colIdx) {
+      document.querySelectorAll('.fill-target-preview').forEach(c => c.classList.remove('fill-target-preview'));
+      const minR = Math.min(startR, endR);
+      const maxR = Math.max(startR, endR);
+
+      for (let r = minR; r <= maxR; r++) {
+        const c = excelTbody.querySelector(`td.excel-cell[data-row="${r}"][data-col="${colIdx}"]`);
+        if (c) c.classList.add('fill-target-preview');
+      }
+    }
+
+    document.addEventListener('mouseup', () => {
+      if (!isDraggingHandle || !dragSourceCell) return;
+      isDraggingHandle = false;
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+
+      document.querySelectorAll('.fill-target-preview').forEach(c => c.classList.remove('fill-target-preview'));
+
+      const sourceValue = getCleanCellText(dragSourceCell);
+      const minR = Math.min(dragStartRow, dragTargetRow);
+      const maxR = Math.max(dragStartRow, dragTargetRow);
+
+      if (minR !== maxR) {
+        saveUndoState();
+      }
+
+      let copiedCount = 0;
+      for (let r = minR; r <= maxR; r++) {
+        if (r === dragStartRow) continue;
+        const cell = excelTbody.querySelector(`td.excel-cell[data-row="${r}"][data-col="${dragCol}"]`);
+        if (cell) {
+          cell.textContent = sourceValue;
+          copiedCount++;
+        }
+      }
+
+      if (copiedCount > 0) {
+        updateRowCount();
+        const lastCell = excelTbody.querySelector(`td.excel-cell[data-row="${dragTargetRow}"][data-col="${dragCol}"]`);
+        if (lastCell) selectCell(lastCell, false);
+        showToast(`Copied "${sourceValue || '(empty)'}" down to ${copiedCount} rows! (Ctrl+Z to undo)`, 'success');
+      }
+    });
+
+    // Auto-fill down function (used by double-click, Ctrl+D, and Fill Down button)
+    function autoFillDownToLastPopulated() {
+      if (!activeGridCell) {
+        showToast('Please select a cell first to copy down', 'info');
+        return;
+      }
+      const startR = parseInt(activeGridCell.dataset.row);
+      const colIdx = parseInt(activeGridCell.dataset.col);
+      const val = getCleanCellText(activeGridCell);
+
+      // Find lowest row that currently has data
+      const trs = excelTbody.querySelectorAll('tr');
+      let maxFilledRow = startR;
+      trs.forEach((tr, rIdx) => {
+        const cells = tr.querySelectorAll('td.excel-cell');
+        const hasData = Array.from(cells).some(c => c.textContent.trim().length > 0);
+        if (hasData) {
+          maxFilledRow = Math.max(maxFilledRow, rIdx);
+        }
+      });
+
+      // If no other rows populated, default to filling down next 10 rows
+      if (maxFilledRow <= startR) {
+        maxFilledRow = Math.min(trs.length - 1, startR + 10);
+      }
+
+      if (maxFilledRow > startR) {
+        saveUndoState();
+      }
+
+      let filledCount = 0;
+      for (let r = startR + 1; r <= maxFilledRow; r++) {
+        const cell = excelTbody.querySelector(`td.excel-cell[data-row="${r}"][data-col="${colIdx}"]`);
+        if (cell) {
+          cell.textContent = val;
+          filledCount++;
+        }
+      }
+
+      if (filledCount > 0) {
+        updateRowCount();
+        const lastCell = excelTbody.querySelector(`td.excel-cell[data-row="${maxFilledRow}"][data-col="${colIdx}"]`);
+        if (lastCell) selectCell(lastCell, false);
+        showToast(`Auto-filled "${val || '(empty)'}" down across ${filledCount} rows! (Ctrl+Z to undo)`, 'success');
+      } else {
+        showToast('No rows below to fill', 'info');
+      }
+    }
+
+    // Cell value typing change tracking for Undo
+    let typingUndoTimer = null;
+    let isTypingInCell = false;
+
+    excelTbody.addEventListener('beforeinput', () => {
+      if (!isTypingInCell) {
+        saveUndoState();
+        isTypingInCell = true;
+      }
+    });
+
+    excelTbody.addEventListener('input', () => {
+      updateRowCount();
+      if (activeGridCell && activeGridCell.isConnected) updateFillHandlePosition(activeGridCell);
+      clearTimeout(typingUndoTimer);
+      typingUndoTimer = setTimeout(() => {
+        saveUndoState();
+        isTypingInCell = false;
+      }, 500);
+    });
+
+    excelTbody.addEventListener('focusout', () => {
+      clearTimeout(typingUndoTimer);
+      if (isTypingInCell) {
+        saveUndoState();
+        isTypingInCell = false;
+      }
+    });
+
+    // Global Keyboard Shortcuts (Ctrl+Z, Ctrl+Y, Ctrl+D)
+    window.addEventListener('keydown', (e) => {
+      if (e.target && e.target.id === 'raw-text-input') return;
+
+      const isZ = (e.key === 'z' || e.key === 'Z' || e.code === 'KeyZ');
+      const isY = (e.key === 'y' || e.key === 'Y' || e.code === 'KeyY');
+
+      // Undo: Ctrl+Z or Cmd+Z (without shift)
+      if ((e.ctrlKey || e.metaKey) && isZ && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+        return;
+      }
+
+      // Redo: Ctrl+Y or Cmd+Y or Ctrl+Shift+Z
+      if (((e.ctrlKey || e.metaKey) && isY) ||
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && isZ)) {
+        e.preventDefault();
+        redo();
+        return;
+      }
+
+      // Ctrl+D Shortcut for Fill Down
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'd' || e.key === 'D' || e.code === 'KeyD')) {
+        if (activeGridCell) {
+          e.preventDefault();
+          autoFillDownToLastPopulated();
+        }
+      }
+    });
+
+    // Fill Down buttons in Header & Helper Banner
+    const btnFillDown = document.getElementById('btn-fill-down');
+    if (btnFillDown) {
+      btnFillDown.addEventListener('click', () => autoFillDownToLastPopulated());
+    }
+
+    const btnQuickFillDown = document.getElementById('btn-quick-fill-down');
+    if (btnQuickFillDown) {
+      btnQuickFillDown.addEventListener('click', () => autoFillDownToLastPopulated());
+    }
+
+    // Execute Import Action
+    document.getElementById('btn-import-now').addEventListener('click', async () => {
+      const trs = excelTbody.querySelectorAll('tr');
+      const dataRows = [];
+
+      trs.forEach(tr => {
+        const cells = tr.querySelectorAll('td.excel-cell');
+        const vals = Array.from(cells).map(c => c.textContent.trim());
+        if (vals.some(v => v.length > 0)) {
+          dataRows.push(vals);
+        }
+      });
+
+      if (dataRows.length === 0) {
+        showToast('No data rows to import', 'error');
+        return;
+      }
+
+      const config = GRID_CONFIG[activeCategory];
+      const headers = config.columns.map(c => c.label);
+
+      // Open Progress Modal
+      const progressModal = document.getElementById('progress-modal');
+      const progressFill = document.getElementById('modal-progress-fill');
+      const progressPct = document.getElementById('modal-progress-pct');
+      const statusTitle = document.getElementById('modal-status-title');
+      const statusDetail = document.getElementById('modal-status-detail');
+      const resultArea = document.getElementById('modal-result-area');
+      const resultSummaryText = document.getElementById('result-summary-text');
+      const resultDetailsText = document.getElementById('result-details-text');
+
+      progressModal.style.display = 'flex';
+      resultArea.style.display = 'none';
+      statusTitle.textContent = `Importing ${dataRows.length.toLocaleString()} Leads...`;
+      statusDetail.textContent = 'Inserting into database and syncing records...';
+      progressFill.style.width = '30%';
+      progressPct.textContent = '30%';
+
+      try {
+        const res = await fetch('/api/import-grid', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            category: activeCategory,
+            headers: headers,
+            rows: dataRows
+          })
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          currentJobId = result.job_id;
+          progressFill.style.width = '100%';
+          progressPct.textContent = '100%';
+          if (result.count > 0) {
+            statusTitle.textContent = '🎉 Import Completed Successfully!';
+            statusDetail.textContent = `All ${result.count.toLocaleString()} leads saved and synced.`;
+            resultSummaryText.textContent = `Processed ${result.total_rows || result.count} rows: ${result.count} leads added!`;
+            resultDetailsText.textContent = result.skipped > 0 ? `${result.skipped} blank/invalid rows skipped safely.` : 'All rows imported cleanly.';
+          } else {
+            statusTitle.textContent = '⚠️ No Leads Added';
+            statusDetail.textContent = `All ${result.skipped || 0} rows were skipped.`;
+            resultSummaryText.textContent = `Processed ${result.total_rows || 0} rows: 0 leads added.`;
+            resultDetailsText.textContent = 'Please make sure each row includes a valid Name and Phone Number.';
+          }
+
+          resultArea.style.display = 'block';
+
+          // Show Undo button in footer too
+          const footerUndoBtn = document.getElementById('btn-footer-undo');
+          if (footerUndoBtn) {
+            if (result.count > 0) {
+              footerUndoBtn.style.display = 'inline-flex';
+              footerUndoBtn.textContent = `↩️ Undo Import #${currentJobId} (${result.count} Leads)`;
+            } else {
+              footerUndoBtn.style.display = 'none';
+            }
+          }
+
+          // Clear table if at least 1 row succeeded
+          if (result.count > 0) {
+            populateRows([], config.columns.length);
+          }
+        } else {
+          progressModal.style.display = 'none';
+          showToast(result.error || 'Failed to import', 'error');
+        }
+      } catch (err) {
+        progressModal.style.display = 'none';
+        showToast('Network error during import: ' + err.message, 'error');
+      }
+    });
+
+    // Undo Helper
+    async function triggerUndo(jobId) {
+      if (!jobId) return;
+      if (!confirm(`Are you sure you want to rollback and remove all leads from Import #${jobId}?`)) return;
+      try {
+        const res = await fetch('/api/import-undo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ job_id: jobId })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(data.message || `Import #${jobId} rolled back successfully.`, 'success');
+          document.getElementById('progress-modal').style.display = 'none';
+          document.getElementById('btn-footer-undo').style.display = 'none';
+          currentJobId = null;
+        } else {
+          showToast(data.error || 'Failed to undo import', 'error');
+        }
+      } catch (err) {
+        showToast('Error undoing import: ' + err.message, 'error');
+      }
+    }
+
+    document.getElementById('modal-undo-btn').addEventListener('click', () => {
+      triggerUndo(currentJobId);
+    });
+
+    document.getElementById('btn-footer-undo').addEventListener('click', () => {
+      triggerUndo(currentJobId);
+    });
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // Initialize Grid (checking URL params for pre-selected category)
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get('category') || urlParams.get('cat');
+      if (catParam) {
+        const lower = catParam.toLowerCase();
+        const matched = Object.keys(GRID_CONFIG).find(k => 
+          k.toLowerCase() === lower || 
+          GRID_CONFIG[k].slug === lower ||
+          k.toLowerCase().includes(lower)
+        );
+        if (matched) {
+          activeCategory = matched;
+          document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.category === matched);
+          });
+        }
+      }
+    } catch (e) {
+      console.warn('URL param parse error:', e);
+    }
+
+    renderGridHeaders(activeCategory);
+    populateRows([], GRID_CONFIG[activeCategory].columns.length);
+  </script>
+</body>
+</html>

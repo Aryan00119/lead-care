@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.db-wal
+*.db-shm
+backups/
+*.xlsx
+.env
+.env.*
+.vscode/
+.DS_Store
+Thumbs.db
