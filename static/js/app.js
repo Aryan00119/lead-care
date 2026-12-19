@@ -1541,10 +1541,10 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `;
       } else if (lead.lead_source === 'Website Leads' || (lead.lead_source && lead.lead_source.toLowerCase().includes('website'))) {
-        sourceBadge = `<span class="source-pill" style="background:#dbeafe;color:#1d4ed8;border:1px solid #bae6fd;" title="Website Direct Lead">🌐 Website</span>`;
+        sourceBadge = `<span class="source-pill" style="background:#e8fad5;color:#081e42;border:1px solid #bae6fd;" title="Website Direct Lead">🌐 Website</span>`;
         programCellHtml = `
           <div class="cell-program">
-            <span class="program-badge" style="background:#f0f9ff;color:#2563eb;border:1px solid #bae6fd;">🌐 ${escapeHtml(lead.training_program || 'Website Enquiry')}</span>
+            <span class="program-badge" style="background:#f0f9ff;color:#0b2c5f;border:1px solid #bae6fd;">🌐 ${escapeHtml(lead.training_program || 'Website Enquiry')}</span>
             ${lead.detailed_remarks ? `<div class="lead-sub-tag" title="Customer Message" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">💬 ${escapeHtml(lead.detailed_remarks)}</div>` : ''}
           </div>
         `;
@@ -2221,9 +2221,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const entryStage = entry.lead_stage || 'New Lead';
 
             dupHtml += `
-              <div class="dup-entry-item" style="${isCurrent ? 'border-left: 3.5px solid #2563eb; background: #eff6ff;' : ''}">
+              <div class="dup-entry-item" style="${isCurrent ? 'border-left: 3.5px solid #0b2c5f; background: #f4fceb;' : ''}">
                 <div class="dup-entry-top">
-                  <span class="dup-date">📅 ${escapeHtml(entryDate)} ${isCurrent ? '<span style="color:#2563eb; font-size:0.7rem; font-weight:700;">(Current Record)</span>' : ''}</span>
+                  <span class="dup-date">📅 ${escapeHtml(entryDate)} ${isCurrent ? '<span style="color:#0b2c5f; font-size:0.7rem; font-weight:700;">(Current Record)</span>' : ''}</span>
                   <span class="dup-source-tag">${escapeHtml(entrySrc)}</span>
                   <span class="dup-stage-tag">${escapeHtml(entryStage)}</span>
                 </div>
@@ -3455,7 +3455,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Timestamp', 'Lead ID', 'Lead Name', 'Phone Number', 'City',
         'Previous Stage', 'New Stage', 'Scheduled Time', 'Amount Paid', 'Notes', 'Edited By'
       ]);
-      editSheet.getRange(1, 1, 1, 11).setBackground('#2563eb').setFontColor('#FFFFFF').setFontWeight('bold');
+      editSheet.getRange(1, 1, 1, 11).setBackground('#0b2c5f').setFontColor('#FFFFFF').setFontWeight('bold');
     }
 
     if (data.lead_id || data.lead_name) {
@@ -3625,7 +3625,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </td>
             <td>${roleBadge}</td>
             <td>
-              <strong style="color:#2563eb; font-size:0.85rem;">${escapeHtml(u.sales_person_name || (isAdmin ? 'All' : '-'))}</strong>
+              <strong style="color:#0b2c5f; font-size:0.85rem;">${escapeHtml(u.sales_person_name || (isAdmin ? 'All' : '-'))}</strong>
             </td>
             <td>${statusBadge}</td>
             <td style="font-size:0.75rem; color:#64748b;">${dateStr}</td>
@@ -3969,13 +3969,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 <strong style="color:var(--text-main); font-size:0.85rem;">${escapeHtml(tm.sales_person)}</strong>
               </td>
               <td><strong>${tm.total_assigned}</strong></td>
-              <td><span style="color:#2563eb; font-weight:700;">${tm.calls_done}</span></td>
-              <td><span style="font-size:0.75rem; font-weight:700; color:#1d4ed8;">${tm.call_pct}%</span></td>
+              <td><span style="color:#0b2c5f; font-weight:700;">${tm.calls_done}</span></td>
+              <td><span style="font-size:0.75rem; font-weight:700; color:#081e42;">${tm.call_pct}%</span></td>
               <td><span style="color:#16a34a; font-weight:800;">${tm.enrolled}</span></td>
               <td><span style="font-size:0.75rem; font-weight:700; color:#15803d;">${tm.conv_pct}%</span></td>
               <td><span style="color:#d97706; font-weight:600;">${tm.follow_up}</span></td>
               <td><span style="color:#dc2626; font-weight:600;">${tm.dnp}</span></td>
-              <td><strong style="color:#2563eb;">₹${Number(tm.revenue || 0).toLocaleString()}</strong></td>
+              <td><strong style="color:#0b2c5f;">₹${Number(tm.revenue || 0).toLocaleString()}</strong></td>
             </tr>
           `;
         });
@@ -5092,25 +5092,25 @@ document.addEventListener('DOMContentLoaded', () => {
         stagesCont.innerHTML = '<span style="font-size:0.75rem; color:#64748b;">All leads imported</span>';
       } else {
         const stageColors = {
-          'Follow Up': { bg: '#dbeafe', text: '#1d4ed8', border: '#bae6fd' },
-          'Callback required': { bg: '#dbeafe', text: '#2563eb', border: '#bae6fd' },
-          'DNP': { bg: '#dbeafe', text: '#1d4ed8', border: '#bfdbfe' },
+          'Follow Up': { bg: '#e8fad5', text: '#081e42', border: '#bae6fd' },
+          'Callback required': { bg: '#e8fad5', text: '#0b2c5f', border: '#bae6fd' },
+          'DNP': { bg: '#e8fad5', text: '#081e42', border: '#d4f5b0' },
           'Visit Schedule': { bg: '#fef3c7', text: '#b45309', border: '#fde68a' },
           'Interested': { bg: '#ecfdf5', text: '#047857', border: '#a7f3d0' },
-          'Visit Done': { bg: '#dbeafe', text: '#1d4ed8', border: '#bfdbfe' },
+          'Visit Done': { bg: '#e8fad5', text: '#081e42', border: '#d4f5b0' },
           'Enrolled': { bg: '#dcfce7', text: '#15803d', border: '#bbf7d0' },
           'Already Enrolled': { bg: '#ccfbf1', text: '#0f766e', border: '#99f6e4' },
           'Area Issue': { bg: '#fee2e2', text: '#b91c1c', border: '#fecaca' },
           'Not Interested': { bg: '#fee2e2', text: '#b91c1c', border: '#fca5a5' },
           'Wrong Number': { bg: '#fee2e2', text: '#991b1b', border: '#fca5a5' },
           'Out of Service': { bg: '#f1f5f9', text: '#475569', border: '#cbd5e1' },
-          'Switch Off': { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe' },
+          'Switch Off': { bg: '#f4fceb', text: '#081e42', border: '#d4f5b0' },
           'New Lead': { bg: '#f1f5f9', text: '#334155', border: '#cbd5e1' }
         };
         stageKeys.forEach(st => {
           const col = stageColors[st] || { bg: '#f1f5f9', text: '#334155', border: '#cbd5e1' };
           const badge = document.createElement('span');
-          badge.style.cssText = `display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:4px; font-size:0.78rem; font-weight:700; background:${col.bg}; color:${col.text}; border:1px solid ${col.border};`;
+          badge.style.cssText = `display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:8px; font-size:0.78rem; font-weight:700; background:${col.bg}; color:${col.text}; border:1px solid ${col.border};`;
           badge.textContent = `${st}: ${stages[st]}`;
           stagesCont.appendChild(badge);
         });
@@ -5315,7 +5315,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (item.status === 'Completed' && (item.imported_rows > 0)) {
           actionCol = `<button type="button" class="btn btn-xs btn-outline btn-undo-job" data-job-id="${item.id}" data-count="${item.imported_rows}" style="color:#dc2626; border-color:#fca5a5; font-weight:700; padding:2px 8px;" title="Rollback this import">↩️ Undo</button>`;
         } else if (item.status === 'Undone') {
-          actionCol = `<span style="font-size:0.75rem; color:#dc2626; font-weight:700; background:#fef2f2; padding:2px 6px; border-radius:4px; border:1px solid #fecaca;">Rolled Back</span>`;
+          actionCol = `<span style="font-size:0.75rem; color:#dc2626; font-weight:700; background:#fef2f2; padding:2px 6px; border-radius:8px; border:1px solid #fecaca;">Rolled Back</span>`;
         }
 
         html += `
@@ -5808,7 +5808,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
       if (!rendered) {
-        qrCodeCanvasContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(telUri)}" alt="Scan to Call" style="width:220px;height:220px;border-radius:4px;display:block;" />`;
+        qrCodeCanvasContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(telUri)}" alt="Scan to Call" style="width:220px;height:220px;border-radius:8px;display:block;" />`;
       }
     }
 

@@ -86,7 +86,7 @@
 
       <div class="login-card-footer" style="flex-direction:column; gap:0.25rem;">
         <span>🔒 256-bit Encrypted Session • Protected Against Unauthorized Access</span>
-        <span style="font-weight:700; color:#0f172a;">made by heart ❤️ by Aryan Nair</span>
+        <span style="font-weight:700; color:#0f172a;">made by heart ❤️ by <a href="https://www.linkedin.com/in/aryan-nair-73b97624b/" target="_blank" rel="noopener noreferrer" style="color:#0b2c5f; text-decoration:underline;">Aryan Nair</a></span>
       </div>
     </div>
   </div>
@@ -366,36 +366,36 @@
 
     <!-- Super Admin Summary KPIs -->
     <div class="sa-stats-grid">
-      <div class="sa-stat-card">
+      <div class="sa-stat-card sa-card-total">
         <div class="sa-stat-top">
           <span class="sa-stat-label">TOTAL ROLES CREATED</span>
-          <span class="sa-stat-icon" style="background:#eff6ff; color:#1d4ed8;">👥</span>
+          <span class="sa-stat-icon">👥</span>
         </div>
         <span class="sa-stat-val" id="sa-stat-total">0</span>
         <span class="sa-stat-hint">All Admin &amp; Team accounts</span>
       </div>
-      <div class="sa-stat-card">
+      <div class="sa-stat-card sa-card-admins">
         <div class="sa-stat-top">
           <span class="sa-stat-label">ADMIN ACCOUNTS</span>
-          <span class="sa-stat-icon" style="background:#eff6ff; color:#2563eb;">👑</span>
+          <span class="sa-stat-icon">👑</span>
         </div>
-        <span class="sa-stat-val" id="sa-stat-admins" style="color:#1d4ed8;">0</span>
+        <span class="sa-stat-val" id="sa-stat-admins">0</span>
         <span class="sa-stat-hint">Can manage leads &amp; Team</span>
       </div>
-      <div class="sa-stat-card">
+      <div class="sa-stat-card sa-card-team">
         <div class="sa-stat-top">
           <span class="sa-stat-label">TEAM ACCOUNTS</span>
-          <span class="sa-stat-icon" style="background:#ecfdf5; color:#047857;">🎧</span>
+          <span class="sa-stat-icon">🎧</span>
         </div>
-        <span class="sa-stat-val" id="sa-stat-team" style="color:#047857;">0</span>
+        <span class="sa-stat-val" id="sa-stat-team">0</span>
         <span class="sa-stat-hint">Assigned leads access only</span>
       </div>
-      <div class="sa-stat-card">
+      <div class="sa-stat-card sa-card-blocked">
         <div class="sa-stat-top">
           <span class="sa-stat-label">BLOCKED ACCOUNTS</span>
-          <span class="sa-stat-icon" style="background:#fef2f2; color:#dc2626;">🚫</span>
+          <span class="sa-stat-icon">🚫</span>
         </div>
-        <span class="sa-stat-val" id="sa-stat-blocked" style="color:#dc2626;">0</span>
+        <span class="sa-stat-val" id="sa-stat-blocked">0</span>
         <span class="sa-stat-hint">Revoked login &amp; sessions</span>
       </div>
     </div>
@@ -878,7 +878,7 @@
   </main>
 
   <footer style="text-align:center; padding:1rem 1.25rem 1.5rem; font-size:0.8rem; color:var(--text-muted); border-top:1px solid var(--border-subtle); background:var(--bg-card); margin-top:1rem;">
-    <span>made by heart ❤️ by <strong style="color:var(--text-main);">Aryan Nair</strong></span>
+    <span>made by heart ❤️ by <a href="https://www.linkedin.com/in/aryan-nair-73b97624b/" target="_blank" rel="noopener noreferrer" style="color:var(--text-main); font-weight:700; text-decoration:underline;">Aryan Nair</a></span>
   </footer>
 
   <!-- Slide-out Notification Drawer -->
@@ -996,7 +996,7 @@
             <div class="phone-actions">
               <strong id="modal-lead-phone" class="clickable-phone-btn" title="Click to show QR code to dial from mobile">+91 00000 00000</strong>
               <div class="quick-call-links">
-                <button type="button" id="modal-qr-call-btn" class="icon-link qr-call-link" title="Show QR Code to dial from mobile" style="border:none;background:#eff6ff;color:#1d4ed8;padding:0.25rem 0.6rem;border-radius:4px;font-size:0.75rem;font-weight:600;display:inline-flex;align-items:center;gap:0.3rem;cursor:pointer;">
+                <button type="button" id="modal-qr-call-btn" class="icon-link qr-call-link" title="Show QR Code to dial from mobile" style="border:none;background:#f4fceb;color:#081e42;padding:0.25rem 0.6rem;border-radius:8px;font-size:0.75rem;font-weight:600;display:inline-flex;align-items:center;gap:0.3rem;cursor:pointer;">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <rect x="3" y="3" width="7" height="7"></rect>
                     <rect x="14" y="3" width="7" height="7"></rect>
@@ -1111,7 +1111,7 @@
           <div class="form-group">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
               <label for="form-lead-stage" style="margin-bottom: 0;">Lead Stage <span class="required">*</span></label>
-              <span id="auto-captured-date-badge" style="font-size: 0.72rem; color: #166534; background: #dcfce7; border: 1px solid #bbf7d0; padding: 0.15rem 0.55rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem;">
+              <span id="auto-captured-date-badge" style="font-size: 0.72rem; color: #166534; background: #dcfce7; border: 1px solid #bbf7d0; padding: 0.15rem 0.55rem; border-radius: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem;">
                 📅 Today: <span id="auto-captured-date-text"></span>
               </span>
             </div>
@@ -1303,10 +1303,10 @@
           <input type="url" id="webhook-url-input" class="form-control" readonly style="background-color: var(--bg-subtle);">
         </div>
 
-        <details style="margin-top: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.75rem;">
+        <details style="margin-top: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem;">
           <summary style="font-weight: 700; cursor: pointer; color: var(--blue-700);">📋 Click to View / Copy Updated Google Apps Script Code</summary>
           <p style="font-size: 0.775rem; color: #64748b; margin: 0.5rem 0;">Copy this script into your Google Sheet (Extensions &gt; Apps Script &gt; Code.gs), then Deploy as Web App:</p>
-          <pre id="gsheet-script-code" style="background:#1e293b; color:#f8fafc; padding:0.75rem; border-radius:4px; font-size:0.75rem; overflow-x:auto; max-height:220px;"></pre>
+          <pre id="gsheet-script-code" style="background:#1e293b; color:#f8fafc; padding:0.75rem; border-radius:8px; font-size:0.75rem; overflow-x:auto; max-height:220px;"></pre>
           <button type="button" id="btn-copy-gsheet-code" class="btn btn-outline btn-sm" style="margin-top: 0.5rem;">Copy Script to Clipboard</button>
         </details>
       </div>
@@ -1316,10 +1316,10 @@
   <!-- User Management & RBA Modal (Admin Only) -->
   <div class="modal-backdrop" id="user-mgmt-modal" style="display:none;">
     <div class="modal-box modal-wide user-mgmt-box" style="max-width: 920px;">
-      <div class="modal-header" style="background:#2563eb; border-bottom:1px solid #1d4ed8;">
+      <div class="modal-header" style="background:#0b2c5f; border-bottom:1px solid #081e42;">
         <div class="modal-title-group">
           <div style="display:flex; align-items:center; gap:0.6rem;">
-            <div class="mgmt-header-icon" style="background:rgba(255,255,255,0.18); color:#ffffff; width:38px; height:38px; border-radius:5px; display:flex; align-items:center; justify-content:center;">
+            <div class="mgmt-header-icon" style="background:rgba(255,255,255,0.18); color:#ffffff; width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                 <circle cx="9" cy="7" r="4"></circle>
@@ -1338,7 +1338,7 @@
 
       <div class="modal-body" style="gap:1.25rem;">
         <!-- Card 1: Create New User Form -->
-        <div class="user-mgmt-card" style="background:#eff6ff; padding:1rem 1.15rem; border-radius:6px; border:1px solid #bfdbfe;">
+        <div class="user-mgmt-card" style="background:#f4fceb; padding:1rem 1.15rem; border-radius:12px; border:1px solid #d4f5b0;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
             <h3 style="font-size:0.925rem; font-weight:700; margin:0; display:flex; align-items:center; gap:0.4rem;">
               <span>➕</span> Create Sales Person / User Account
@@ -1354,7 +1354,7 @@
                   <label for="new-user-sp-select" style="margin:0; font-size:0.775rem; font-weight:700; color:var(--text-main);">
                     Linked Sales Person <span class="required">*</span>
                   </label>
-                  <button type="button" id="btn-toggle-new-sp" style="background:none; border:none; padding:0; font-size:0.72rem; color:#2563eb; font-weight:700; cursor:pointer; text-decoration:underline;">
+                  <button type="button" id="btn-toggle-new-sp" style="background:none; border:none; padding:0; font-size:0.72rem; color:#0b2c5f; font-weight:700; cursor:pointer; text-decoration:underline;">
                     + New Sales Person
                   </button>
                 </div>
@@ -1422,7 +1422,7 @@
             </button>
           </div>
 
-          <div class="table-responsive" style="max-height: 280px; border:1px solid var(--border-subtle); border-radius:4px;">
+          <div class="table-responsive" style="max-height: 280px; border:1px solid var(--border-subtle); border-radius:8px;">
             <table class="leads-table users-mgmt-table" style="margin:0;">
               <thead>
                 <tr>
@@ -1451,7 +1451,7 @@
       <div class="modal-header">
         <div class="modal-title-group">
           <div style="display:flex; align-items:center; gap:0.6rem;">
-            <div class="report-header-icon" style="background:#eff6ff; color:#2563eb; width:38px; height:38px; border-radius:5px; display:flex; align-items:center; justify-content:center;">
+            <div class="report-header-icon" style="background:#f4fceb; color:#0b2c5f; width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
                 <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
@@ -1468,7 +1468,7 @@
 
       <div class="modal-body" style="gap:1.1rem;">
         <!-- Top Filter Bar -->
-        <div class="report-filters-bar" style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:5px; border:1px solid var(--border-subtle); display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; justify-content:space-between;">
+        <div class="report-filters-bar" style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:10px; border:1px solid var(--border-subtle); display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; justify-content:space-between;">
           <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
             <!-- Sales Person Dropdown -->
             <div style="display:flex; align-items:center; gap:0.4rem;">
@@ -1508,37 +1508,37 @@
 
         <!-- Metric KPI Cards -->
         <div class="report-kpi-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.75rem;">
-          <div class="report-kpi-card" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:5px; padding:0.75rem 0.9rem;">
+          <div class="report-kpi-card" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:0.75rem 0.9rem;">
             <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748b; letter-spacing:0.04em;">Total Assigned</span>
             <div style="font-size:1.45rem; font-weight:800; color:#0f172a; margin:0.2rem 0;" id="rep-kpi-assigned">0</div>
             <span style="font-size:0.72rem; color:#64748b;" id="rep-kpi-assigned-sub">Assigned leads</span>
           </div>
 
-          <div class="report-kpi-card" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:5px; padding:0.75rem 0.9rem;">
-            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#1d4ed8; letter-spacing:0.04em;">Calls Done</span>
-            <div style="font-size:1.45rem; font-weight:800; color:#1e40af; margin:0.2rem 0;" id="rep-kpi-calls">0</div>
-            <span style="font-size:0.72rem; color:#2563eb; font-weight:700;" id="rep-kpi-calls-rate">0% call rate</span>
+          <div class="report-kpi-card" style="background:#f4fceb; border:1px solid #d4f5b0; border-radius:10px; padding:0.75rem 0.9rem;">
+            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#081e42; letter-spacing:0.04em;">Calls Done</span>
+            <div style="font-size:1.45rem; font-weight:800; color:#081e42; margin:0.2rem 0;" id="rep-kpi-calls">0</div>
+            <span style="font-size:0.72rem; color:#0b2c5f; font-weight:700;" id="rep-kpi-calls-rate">0% call rate</span>
           </div>
 
-          <div class="report-kpi-card" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:5px; padding:0.75rem 0.9rem;">
+          <div class="report-kpi-card" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:0.75rem 0.9rem;">
             <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#15803d; letter-spacing:0.04em;">Enrolled</span>
             <div style="font-size:1.45rem; font-weight:800; color:#166534; margin:0.2rem 0;" id="rep-kpi-enrolled">0</div>
             <span style="font-size:0.72rem; color:#15803d; font-weight:700;" id="rep-kpi-conv-rate">0% conversion</span>
           </div>
 
-          <div class="report-kpi-card" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:5px; padding:0.75rem 0.9rem;">
-            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#1d4ed8; letter-spacing:0.04em;">Revenue Collected</span>
-            <div style="font-size:1.45rem; font-weight:800; color:#1e40af; margin:0.2rem 0;" id="rep-kpi-revenue">₹0</div>
-            <span style="font-size:0.72rem; color:#1d4ed8;" id="rep-kpi-pending-revenue">₹0 pending</span>
+          <div class="report-kpi-card" style="background:#f4fceb; border:1px solid #d4f5b0; border-radius:10px; padding:0.75rem 0.9rem;">
+            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#081e42; letter-spacing:0.04em;">Revenue Collected</span>
+            <div style="font-size:1.45rem; font-weight:800; color:#081e42; margin:0.2rem 0;" id="rep-kpi-revenue">₹0</div>
+            <span style="font-size:0.72rem; color:#081e42;" id="rep-kpi-pending-revenue">₹0 pending</span>
           </div>
 
-          <div class="report-kpi-card" style="background:#fffbeb; border:1px solid #fde68a; border-radius:5px; padding:0.75rem 0.9rem;">
+          <div class="report-kpi-card" style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:0.75rem 0.9rem;">
             <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#b45309; letter-spacing:0.04em;">Follow Ups</span>
             <div style="font-size:1.45rem; font-weight:800; color:#92400e; margin:0.2rem 0;" id="rep-kpi-followup">0</div>
             <span style="font-size:0.72rem; color:#b45309;">Active follow-ups</span>
           </div>
 
-          <div class="report-kpi-card" style="background:#fef2f2; border:1px solid #fecaca; border-radius:5px; padding:0.75rem 0.9rem;">
+          <div class="report-kpi-card" style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:0.75rem 0.9rem;">
             <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#b91c1c; letter-spacing:0.04em;">DNP (Did Not Pick)</span>
             <div style="font-size:1.45rem; font-weight:800; color:#991b1b; margin:0.2rem 0;" id="rep-kpi-dnp">0</div>
             <span style="font-size:0.72rem; color:#b91c1c;">Unreachable calls</span>
@@ -1546,7 +1546,7 @@
         </div>
 
         <!-- Stage Breakdown Progress Bars -->
-        <div style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:5px; border:1px solid var(--border-subtle);">
+        <div style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-subtle);">
           <h4 style="font-size:0.875rem; font-weight:700; margin:0 0 0.65rem 0;">Pipeline Stage Distribution</h4>
           <div id="rep-stage-bars-container" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:0.6rem;">
             <!-- Dynamically populated -->
@@ -1554,12 +1554,12 @@
         </div>
 
         <!-- Team Leaderboard Table -->
-        <div id="rep-team-comparison-card" style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:5px; border:1px solid var(--border-subtle);">
+        <div id="rep-team-comparison-card" style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-subtle);">
           <h4 style="font-size:0.875rem; font-weight:700; margin:0 0 0.65rem 0; display:flex; justify-content:space-between; align-items:center;">
             <span>🏆 Team Performance Comparison</span>
             <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">Ranked by Enrolled &amp; Revenue</span>
           </h4>
-          <div class="table-responsive" style="max-height: 220px; border:1px solid var(--border-subtle); border-radius:4px;">
+          <div class="table-responsive" style="max-height: 220px; border:1px solid var(--border-subtle); border-radius:8px;">
             <table class="leads-table" style="margin:0;">
               <thead>
                 <tr>
@@ -1582,9 +1582,9 @@
         </div>
 
         <!-- Recent Activity Log Section -->
-        <div style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:5px; border:1px solid var(--border-subtle);">
+        <div style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-subtle);">
           <h4 style="font-size:0.875rem; font-weight:700; margin:0 0 0.65rem 0;">Recent Activity &amp; Remarks Trail</h4>
-          <div class="table-responsive" style="max-height: 200px; border:1px solid var(--border-subtle); border-radius:4px;">
+          <div class="table-responsive" style="max-height: 200px; border:1px solid var(--border-subtle); border-radius:8px;">
             <table class="leads-table" style="margin:0;">
               <thead>
                 <tr>
@@ -1782,7 +1782,7 @@
       <div class="modal-header">
         <div class="modal-title-group" style="display: flex; align-items: center; gap: 0.65rem;">
           <h2 style="margin: 0; font-size: 1.22rem; font-weight: 800; color: #0f172a;">Import Leads to Main Sheet</h2>
-          <span style="font-size: 0.72rem; font-weight: 700; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.15rem 0.6rem;">CSV &amp; Google Sheet</span>
+          <span style="font-size: 0.72rem; font-weight: 700; background: #f4fceb; color: #081e42; border: 1px solid #d4f5b0; border-radius: 12px; padding: 0.15rem 0.6rem;">CSV &amp; Google Sheet</span>
         </div>
         <button class="modal-close-btn" id="import-modal-close-btn" aria-label="Close modal">&times;</button>
       </div>
@@ -1812,7 +1812,7 @@
             </div>
             <p class="import-card-desc">Download format template for your data:</p>
             <div class="single-sample-box" style="margin-top: 0.75rem;">
-              <div class="sample-info-pill" style="display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem; background: var(--bg-subtle); border: 1.5px solid var(--border-subtle); border-radius: 4px; margin-bottom: 0.75rem;">
+              <div class="sample-info-pill" style="display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem; background: var(--bg-subtle); border: 1.5px solid var(--border-subtle); border-radius: 8px; margin-bottom: 0.75rem;">
                 <span style="font-size: 1.5rem;">📋</span>
                 <div style="flex: 1;">
                   <div style="font-weight: 800; font-size: 0.88rem; color: var(--text-main);">Standard Leads Sheet (10 Cols)</div>
@@ -1838,7 +1838,7 @@
             </div>
             <p class="import-card-desc">Single Standard Sheet Format:</p>
             
-            <div class="single-sheet-active-tag" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.85rem; background: var(--blue-50); border: 1.5px solid var(--blue-200); border-radius: 4px; margin-bottom: 0.85rem; color: var(--blue-800); font-weight: 700; font-size: 0.82rem;">
+            <div class="single-sheet-active-tag" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.85rem; background: var(--blue-50); border: 1.5px solid var(--blue-200); border-radius: 8px; margin-bottom: 0.85rem; color: var(--blue-800); font-weight: 700; font-size: 0.82rem;">
               <span>📋 Sheet Option:</span>
               <span>Standard Leads Sheet (Auto-Mapped)</span>
             </div>
@@ -1881,7 +1881,7 @@
             </div>
 
             <!-- Excel Grid Fast Open Banner -->
-            <div class="excel-grid-shortcut-card" style="margin-top: 0.85rem; padding: 0.75rem 0.95rem; background: var(--bg-subtle); border: 1.5px dashed var(--blue-400); border-radius: 4px; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+            <div class="excel-grid-shortcut-card" style="margin-top: 0.85rem; padding: 0.75rem 0.95rem; background: var(--bg-subtle); border: 1.5px dashed var(--blue-400); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
               <div style="display: flex; align-items: center; gap: 0.6rem;">
                 <span style="font-size: 1.35rem;">📊</span>
                 <div>
@@ -1915,13 +1915,13 @@
         </div>
 
         <!-- Live Import Progress Bar inside Import Modal -->
-        <div id="import-modal-progress-container" style="display:none; margin: 1rem 0; padding: 0.85rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px;">
+        <div id="import-modal-progress-container" style="display:none; margin: 1rem 0; padding: 0.85rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;">
           <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: #166534; margin-bottom: 0.4rem;">
             <span id="import-modal-progress-label">Importing leads...</span>
             <span id="import-modal-progress-pct">0%</span>
           </div>
-          <div style="width: 100%; height: 10px; background: #dcfce7; border-radius: 6px; overflow: hidden;">
-            <div id="import-modal-progress-bar" style="height: 100%; width: 0%; background: #2563eb; border-radius: 6px; transition: width 0.3s ease;"></div>
+          <div style="width: 100%; height: 10px; background: #dcfce7; border-radius: 12px; overflow: hidden;">
+            <div id="import-modal-progress-bar" style="height: 100%; width: 0%; background: #0b2c5f; border-radius: 12px; transition: width 0.3s ease;"></div>
           </div>
           <div style="margin-top: 0.4rem; font-size: 0.75rem; color: #15803d; display: flex; justify-content: space-between;">
             <span id="import-modal-progress-detail">Checking rows and updating sheet...</span>
@@ -1930,28 +1930,28 @@
         </div>
 
         <!-- Comprehensive Import Result Summary Card (Shown immediately after import) -->
-        <div id="import-result-summary-card" style="display:none; margin: 1.25rem 0; padding: 1.25rem; background: #f0fdf4; border: 2px solid #22c55e; border-radius: 6px; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);">
+        <div id="import-result-summary-card" style="display:none; margin: 1.25rem 0; padding: 1.25rem; background: #f0fdf4; border: 2px solid #22c55e; border-radius: 12px; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);">
           <div style="display:flex; align-items:center; gap: 0.6rem; margin-bottom: 0.75rem;">
             <span style="font-size: 1.5rem;">🎉</span>
             <h3 style="margin: 0; color: #15803d; font-size: 1.15rem; font-weight: 800;" id="result-summary-title">Import Completed Successfully!</h3>
           </div>
           
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; margin-bottom: 1rem;">
-            <div style="background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 4px; border: 1px solid #bbf7d0;">
+            <div style="background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #bbf7d0;">
               <div style="font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase;">Total Rows In File</div>
               <div style="font-size: 1.35rem; font-weight: 800; color: #0f172a;" id="result-total-rows">0</div>
             </div>
-            <div style="background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 4px; border: 1px solid #bbf7d0;">
+            <div style="background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #bbf7d0;">
               <div style="font-size: 0.72rem; color: #166534; font-weight: 700; text-transform: uppercase;">Imported Leads</div>
               <div style="font-size: 1.35rem; font-weight: 800; color: #16a34a;" id="result-imported-rows">0</div>
             </div>
-            <div style="background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 4px; border: 1px solid #bbf7d0;">
+            <div style="background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #bbf7d0;">
               <div style="font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase;">Skipped Empty Rows</div>
               <div style="font-size: 1.35rem; font-weight: 800; color: #64748b;" id="result-skipped-rows">0</div>
             </div>
-            <div style="background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 4px; border: 1px solid #bbf7d0;">
-              <div style="font-size: 0.72rem; color: #1d4ed8; font-weight: 700; text-transform: uppercase;">Category Assigned</div>
-              <div style="font-size: 0.95rem; font-weight: 800; color: #1d4ed8;" id="result-category">Home Training</div>
+            <div style="background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #bbf7d0;">
+              <div style="font-size: 0.72rem; color: #081e42; font-weight: 700; text-transform: uppercase;">Category Assigned</div>
+              <div style="font-size: 0.95rem; font-weight: 800; color: #081e42;" id="result-category">Home Training</div>
             </div>
           </div>
 

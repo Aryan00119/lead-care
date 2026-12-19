@@ -10,9 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-subtle: #dbeafe;
+      --primary: #0b2c5f;
+      --primary-hover: #081e42;
+      --primary-subtle: #e8fad5;
       --bg: #f8fafc;
       --card-bg: #ffffff;
       --text-main: #0f172a;
@@ -68,7 +68,7 @@
       font-size: 0.82rem;
       font-weight: 700;
       padding: 0.35rem 0.65rem;
-      border-radius: 4px;
+      border-radius: 8px;
       border: 1px solid #334155;
       background: #1e293b;
       transition: all 0.15s ease;
@@ -93,11 +93,11 @@
     .header-badge {
       font-size: 0.7rem;
       font-weight: 800;
-      background: rgba(37, 99, 235, 0.25);
-      color: #3b82f6;
+      background: rgba(11, 44, 95, 0.25);
+      color: #afeb77;
       border: 1px solid rgba(96, 165, 250, 0.4);
       padding: 0.15rem 0.5rem;
-      border-radius: 6px;
+      border-radius: 12px;
       text-transform: uppercase;
     }
 
@@ -114,7 +114,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       padding: 0.45rem 0.75rem;
-      border-radius: 4px;
+      border-radius: 8px;
       border: 1px solid #334155;
       background: #1e293b;
       color: #f8fafc;
@@ -129,14 +129,14 @@
     }
 
     .btn-header-primary {
-      background: #2563eb;
-      border-color: #2563eb;
+      background: #0b2c5f;
+      border-color: #0b2c5f;
       color: #ffffff;
     }
 
     .btn-header-primary:hover {
-      background: #1d4ed8;
-      border-color: #2563eb;
+      background: #081e42;
+      border-color: #0b2c5f;
     }
 
     /* Sub-header / Category Toolbar */
@@ -173,7 +173,7 @@
       align-items: center;
       gap: 0.4rem;
       padding: 0.45rem 0.85rem;
-      border-radius: 4px;
+      border-radius: 8px;
       border: 1.5px solid var(--border);
       background: #ffffff;
       color: #334155;
@@ -190,10 +190,10 @@
     }
 
     .cat-btn.active {
-      background: #eff6ff;
-      border-color: #2563eb;
-      color: #1d4ed8;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      background: #f4fceb;
+      border-color: #0b2c5f;
+      color: #081e42;
+      box-shadow: 0 0 0 3px rgba(11, 44, 95, 0.15);
     }
 
     .toolbar-stats {
@@ -207,7 +207,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       padding: 0.35rem 0.65rem;
-      border-radius: 4px;
+      border-radius: 8px;
       background: #f1f5f9;
       color: #334155;
       border: 1px solid #cbd5e1;
@@ -255,7 +255,7 @@
       font-size: 0.82rem;
       padding: 0.5rem;
       border: 1.5px solid var(--border);
-      border-radius: 4px;
+      border-radius: 8px;
       resize: vertical;
       outline: none;
     }
@@ -310,7 +310,7 @@
       padding: 0.55rem 0.75rem;
       text-align: left;
       border-right: 1px solid #334155;
-      border-bottom: 2px solid #2563eb;
+      border-bottom: 2px solid #0b2c5f;
       white-space: nowrap;
       user-select: none;
     }
@@ -361,8 +361,8 @@
 
     .excel-table tbody td.excel-cell:focus,
     .excel-table tbody td.excel-cell.cell-selected {
-      background: #eff6ff !important;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22), inset 0 0 0 2px #2563eb !important;
+      background: #f4fceb !important;
+      box-shadow: 0 4px 14px rgba(11, 44, 95, 0.22), inset 0 0 0 2px #0b2c5f !important;
       z-index: 35;
       white-space: normal !important;
       word-break: break-word !important;
@@ -380,13 +380,13 @@
       position: absolute;
       width: 9px;
       height: 9px;
-      background: #2563eb;
+      background: #0b2c5f;
       border: 1.5px solid #ffffff;
       border-radius: 1.5px;
       cursor: crosshair;
       z-index: 60;
       display: none;
-      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.6);
+      box-shadow: 0 1px 4px rgba(11, 44, 95, 0.6);
       touch-action: none;
       user-select: none;
     }
@@ -404,13 +404,13 @@
 
     .grid-fill-handle:hover {
       transform: scale(1.4);
-      background: #1d4ed8;
-      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.8);
+      background: #081e42;
+      box-shadow: 0 2px 8px rgba(11, 44, 95, 0.8);
     }
 
     .excel-table tbody td.excel-cell.fill-target-preview {
-      background-color: #dbeafe !important;
-      box-shadow: inset 0 0 0 2px #2563eb !important;
+      background-color: #e8fad5 !important;
+      box-shadow: inset 0 0 0 2px #0b2c5f !important;
     }
 
     /* Sales Person Dropdown Button & Menu */
@@ -420,7 +420,7 @@
       height: 20px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-radius: 4px;
+      border-radius: 8px;
       display: none;
       align-items: center;
       justify-content: center;
@@ -432,17 +432,17 @@
       padding: 0;
     }
     .grid-sp-dropdown-btn:hover {
-      background: #2563eb;
+      background: #0b2c5f;
       color: #ffffff;
-      border-color: #1d4ed8;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      border-color: #081e42;
+      box-shadow: 0 2px 6px rgba(11, 44, 95, 0.35);
     }
     .grid-sp-dropdown-menu {
       position: absolute;
       z-index: 1000;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 4px;
+      border-radius: 8px;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
       width: 230px;
       max-height: 320px;
@@ -461,14 +461,14 @@
       padding: 6px 10px;
       font-size: 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 4px;
+      border-radius: 8px;
       outline: none;
       box-sizing: border-box;
       font-family: inherit;
     }
     .sp-search-input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+      border-color: #0b2c5f;
+      box-shadow: 0 0 0 2px rgba(11, 44, 95, 0.15);
     }
     .sp-menu-list {
       max-height: 200px;
@@ -486,8 +486,8 @@
       font-size: 12.5px;
     }
     .sp-dropdown-item:hover, .sp-dropdown-item.active, .sp-dropdown-item.highlighted {
-      background: #eff6ff;
-      color: #1d4ed8;
+      background: #f4fceb;
+      color: #081e42;
       font-weight: 500;
     }
     .sp-dropdown-item .sp-item-icon {
@@ -507,7 +507,7 @@
       font-size: 11.5px;
       font-weight: 600;
       padding: 6px 8px;
-      border-radius: 4px;
+      border-radius: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -516,9 +516,9 @@
       transition: all 0.15s;
     }
     .sp-fill-all-btn:hover {
-      background: #2563eb;
+      background: #0b2c5f;
       color: #ffffff;
-      border-color: #2563eb;
+      border-color: #0b2c5f;
     }
     .excel-table tbody td.excel-cell.sp-col-cell {
       background-color: #fbfcfe;
@@ -559,7 +559,7 @@
       padding: 0.65rem 1.4rem;
       font-size: 0.95rem;
       font-weight: 800;
-      border-radius: 4px;
+      border-radius: 8px;
       background: #16a34a;
       color: #ffffff;
       border: 1px solid #14532d;
@@ -589,7 +589,7 @@
       background: #0f172a;
       color: #ffffff;
       padding: 0.75rem 1.15rem;
-      border-radius: 4px;
+      border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 700;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
@@ -597,7 +597,7 @@
       display: none;
       align-items: center;
       gap: 0.5rem;
-      border-left: 4px solid #2563eb;
+      border-left: 4px solid #0b2c5f;
     }
 
     .toast.success { border-left-color: #16a34a; }
@@ -620,7 +620,7 @@
 
     .progress-card {
       background: #ffffff;
-      border-radius: 6px;
+      border-radius: 12px;
       padding: 1.75rem;
       width: 90%;
       max-width: 520px;
@@ -632,7 +632,7 @@
       width: 100%;
       height: 12px;
       background: #e2e8f0;
-      border-radius: 6px;
+      border-radius: 12px;
       overflow: hidden;
       margin: 1.25rem 0 0.85rem;
     }
@@ -640,7 +640,7 @@
     .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: #2563eb;
+      background: #0b2c5f;
       transition: width 0.25s ease;
     }
 
@@ -670,7 +670,7 @@
       width: 80px;
       padding: 0.35rem 0.5rem;
       border: 1.5px solid #cbd5e1;
-      border-radius: 4px;
+      border-radius: 8px;
       font-weight: 700;
       text-align: center;
       color: #0f172a;
@@ -678,16 +678,16 @@
       outline: none;
     }
     .input-add-count:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      border-color: #0b2c5f;
+      box-shadow: 0 0 0 3px rgba(11, 44, 95, 0.15);
     }
 
     .btn-sheet-add-rows {
-      background: #2563eb;
+      background: #0b2c5f;
       color: #ffffff;
       border: none;
       padding: 0.42rem 0.95rem;
-      border-radius: 4px;
+      border-radius: 8px;
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
@@ -695,10 +695,10 @@
       align-items: center;
       gap: 0.35rem;
       transition: all 0.15s ease;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 2px 6px rgba(11, 44, 95, 0.3);
     }
     .btn-sheet-add-rows:hover {
-      background: #1d4ed8;
+      background: #081e42;
       transform: translateY(-1px);
     }
 
@@ -714,14 +714,14 @@
       font-weight: 700;
       font-size: 0.75rem;
       padding: 0.25rem 0.6rem;
-      border-radius: 4px;
+      border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .btn-quick-add:hover {
-      background: #eff6ff;
-      border-color: #60a5fa;
-      color: #1d4ed8;
+      background: #f4fceb;
+      border-color: #afeb77;
+      color: #081e42;
     }
 
     .add-rows-stats {
@@ -737,7 +737,7 @@
       background: #0f172a;
       color: #ffffff;
       padding: 0.65rem 1.1rem;
-      border-radius: 6px;
+      border-radius: 12px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.1);
       display: none;
       align-items: center;
@@ -773,7 +773,7 @@
       color: #ffffff;
       border: none;
       padding: 0.35rem 0.85rem;
-      border-radius: 6px;
+      border-radius: 12px;
       font-weight: 800;
       font-size: 0.8rem;
       cursor: pointer;
@@ -838,7 +838,7 @@
   <div class="category-toolbar">
     <div class="cat-selector-group">
       <span class="cat-label">Sheet Option:</span>
-      <div class="cat-btn active" style="cursor: default; pointer-events: none; font-weight: 800; background: #eff6ff; border-color: #2563eb; color: #1d4ed8;">
+      <div class="cat-btn active" style="cursor: default; pointer-events: none; font-weight: 800; background: #f4fceb; border-color: #0b2c5f; color: #081e42;">
         📋 Standard Leads Sheet (10 Columns)
       </div>
     </div>
@@ -854,7 +854,7 @@
       💡 <strong>Google Sheets Drag-Fill:</strong> Select any cell, click &amp; <strong>drag the blue corner dot down</strong> to copy data into multiple rows (or <strong>double-click</strong> dot to fill all rows). Supports <strong>Ctrl+V</strong> paste &amp; <strong>Ctrl+D</strong> fill down!
     </div>
     <div style="display:flex; align-items:center; gap:0.5rem;">
-      <button type="button" id="btn-quick-fill-down" style="background:#15803d; color:#ffffff; border:none; border-radius:4px; font-weight:700; cursor:pointer; font-size:0.75rem; padding:0.25rem 0.65rem;">
+      <button type="button" id="btn-quick-fill-down" style="background:#15803d; color:#ffffff; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.75rem; padding:0.25rem 0.65rem;">
         ⬇️ Fill Down
       </button>
       <button type="button" id="btn-toggle-raw-box" style="background:none; border:none; color:#15803d; font-weight:800; cursor:pointer; text-decoration:underline; font-size:0.8rem;">
@@ -971,10 +971,10 @@
       <div class="progress-bar-track" id="modal-progress-track">
         <div class="progress-bar-fill" id="modal-progress-fill"></div>
       </div>
-      <div id="modal-progress-pct" style="font-size:0.8rem; font-weight:800; color:#2563eb;">25%</div>
+      <div id="modal-progress-pct" style="font-size:0.8rem; font-weight:800; color:#0b2c5f;">25%</div>
 
       <!-- Result Card Area (Shown upon completion) -->
-      <div id="modal-result-area" style="display:none; margin-top:1rem; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:0.85rem;">
+      <div id="modal-result-area" style="display:none; margin-top:1rem; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem;">
         <div style="font-weight:800; font-size:0.95rem; color:#15803d; margin-bottom:0.5rem;" id="result-summary-text">
           Import Complete!
         </div>
@@ -1112,7 +1112,7 @@
       config.columns.forEach((col) => {
         const reqBadge = col.required ? ' <span style="color:#f87171;">*</span>' : '';
         const isSp = (col.label || '').trim().toLowerCase() === 'sales person';
-        const dropdownBadge = isSp ? ' <span style="font-size:10px; color:#3b82f6; margin-left:4px;" title="Dropdown column">▼</span>' : '';
+        const dropdownBadge = isSp ? ' <span style="font-size:10px; color:#afeb77; margin-left:4px;" title="Dropdown column">▼</span>' : '';
         rowTitles += `<th style="width:${col.width};">${escapeHtml(col.label)}${reqBadge}${dropdownBadge}</th>`;
       });
       rowTitles += '</tr>';
@@ -1660,7 +1660,7 @@
           <div class="sp-dropdown-item ${isSelected ? 'active' : ''} ${idx === 0 && q ? 'highlighted' : ''}" data-name="${escapeHtml(name)}">
             <span class="sp-item-icon">${icon}</span>
             <span class="sp-item-name" style="flex:1;">${escapeHtml(name)}</span>
-            ${isSelected ? '<span style="color:#2563eb; font-weight:bold; font-size:11px;">✓</span>' : ''}
+            ${isSelected ? '<span style="color:#0b2c5f; font-weight:bold; font-size:11px;">✓</span>' : ''}
           </div>
         `;
       });
